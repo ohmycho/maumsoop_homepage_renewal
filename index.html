@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.7.2 (2026-11-27) — 공지사항 섹션: 마감된 공지는 숨김, 처음엔 최신 2개만, '공지 더 보기'를 누르면 최근 5개까지
+  버전: v2.7.3 (2026-11-27) — 멤버십 강의 카드 버튼 '미리보기 보기' → '미리보기'
+  v2.7.2 (2026-11-27) — 공지사항 섹션: 마감된 공지는 숨김, 처음엔 최신 2개만, '공지 더 보기'를 누르면 최근 5개까지
   v2.7.1 (2026-11-27) — 코치 소개에 5명 추가: 김현지 센터장(마음숲 대전/둔산), 김승희·김유정·강송희·김보윤·김경은 선생님(전문가 과정). 사진 coach-6~11.jpg
   v2.7.0 (2026-11-27) — 토스 디자인 시스템(TDS)에 맞춰 화면 전체 정리: 메인색 숲 초록 #2F5D46 하나로 통일(노란색·다른 초록 없앰), 회색 바탕+흰 구역, 카드 테두리 없앰·모서리 20, 버튼 높이 56/48, 제목 24·본문 16. 하단 버튼 '털어놓기'는 연한 초록(보조)으로, 🌙와 글자 사이 띄움. 회사 이름 (주) 마음온으로 고치고, 검색 키워드는 회사 이름 아래 줄로 모음
   v2.6.0 (2026-11-21) — 검색 키워드 '분당 심리코칭·분당 심리상담·분당 마음숲'을 제목·설명·구조화 데이터·화면 문구(오시는 길·자주 묻는 질문·하단)에 넣음, 이름 비슷한 센터 안내 질문 추가
@@ -43,7 +44,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.7.2">
+  <meta name="version" content="v2.7.3">
   <title>마음숲심리코칭 | 분당 심리상담·분당 심리코칭 · 등교거부·무기력 자녀 부모상담 · 김지연 박사</title>
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -824,7 +825,7 @@
       </div>
       <p class="ft-corp">(주) 마음온</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.7.2 · 2026.11.27</p>
+      <p class="ft-ver">v2.7.3 · 2026.11.27</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
@@ -1075,7 +1076,7 @@
             ${r["한 줄 소개"] ? `<p>${esc(r["한 줄 소개"])}</p>` : ""}
             <span class="course-meta">${icon("lock")}${count ? `총 ${count}강 · ` : ""}${first ? "2강부터 회원 전용" : "회원 전용"}</span>
             <div class="course-acts">
-              ${first ? `<button class="btn soft sm press" data-play="${first}" data-title="${esc(title)} 미리보기">${icon("play", "sm")}미리보기 보기</button>` : ""}
+              ${first ? `<button class="btn soft sm press" data-play="${first}" data-title="${esc(title)} 미리보기">${icon("play", "sm")}미리보기</button>` : ""}
               <a class="btn primary sm press" href="${esc(pl)}" target="_blank" rel="noopener">전체 강의 보기</a>
             </div>
           </div>
