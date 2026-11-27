@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.7.6 (2026-11-27) — 김현지 센터장 소개 '마음숲 대전/둔산'의 '대전/둔산'에 네이버 지도 링크(naver.me/IIDq75dh)
+  버전: v2.7.7 (2026-11-28) — 방문 통계에서 대표님 기기 빼기: 주소 뒤에 ?notrack 을 붙여 한 번 열면 그 기기는 구글 애널리틱스에 안 잡힘(?track 으로 되돌림, 기기·브라우저마다 따로)
+  v2.7.6 (2026-11-27) — 김현지 센터장 소개 '마음숲 대전/둔산'의 '대전/둔산'에 네이버 지도 링크(naver.me/IIDq75dh)
   v2.7.5 (2026-11-27) — 코치 소개: 장서연·표태연 코치는 맨 앞 두 자리에 고정, 나머지 8명만 순서 섞음
   v2.7.4 (2026-11-27) — 코치 소개(대표 코치 아래 10명): 한 줄 3명 작은 칸으로 줄여 스크롤 절반, 열 때마다 순서를 섞어 앞자리가 고정되지 않게
   v2.7.3 (2026-11-27) — 멤버십 강의 카드 버튼 '미리보기 보기' → '미리보기'
@@ -47,7 +48,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.7.6">
+  <meta name="version" content="v2.7.7">
   <title>마음숲심리코칭 | 분당 심리상담·분당 심리코칭 · 등교거부·무기력 자녀 부모상담 · 김지연 박사</title>
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -603,9 +604,12 @@
       .fcard{flex-basis:300px}
     }
   </style>
-<!-- 구글 애널리틱스 (마음숲심리코칭 · G-8RPRY677HC) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8RPRY677HC"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8RPRY677HC');</script>
+<!-- 구글 애널리틱스 (마음숲심리코칭 · G-8RPRY677HC) · 주소 뒤에 ?notrack 으로 한 번 열면 이 기기는 통계에서 빠짐(?track 으로 되돌림) -->
+<script>(function(){var K='msq_notrack',q=location.search,off=false,chg='';try{if(/[?&]notrack(=|&|$)/.test(q)){localStorage.setItem(K,'1');chg='off';}if(/[?&]track(=|&|$)/.test(q)){localStorage.removeItem(K);chg='on';}off=localStorage.getItem(K)==='1';}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+if(chg)document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=chg==='off'?'이 기기는 이제 방문 통계에서 빠져요':'이 기기도 다시 방문 통계에 잡혀요';d.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#333d4b;color:#fff;font-size:15px;padding:12px 18px;border-radius:14px;max-width:calc(100% - 40px);text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},3500);try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])(no)?track(=[^&]*)?&?/,'$1').replace(/[?&]$/,'')+location.hash);}catch(e){}});
+if(off){window['ga-disable-G-8RPRY677HC']=true;return;}
+gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8RPRY677HC';document.head.appendChild(s);})();</script>
 </head>
 <body>
 
@@ -832,7 +836,7 @@
       </div>
       <p class="ft-corp">(주) 마음온</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.7.6 · 2026.11.27</p>
+      <p class="ft-ver">v2.7.7 · 2026.11.28</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
