@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.8.0 (2026-11-29) — 토스 디자인 기준으로 글자·누르는 곳 손보기: 글자 크기를 토스 단계로(본문 16→17, 설명 14→15, 꼬리표 11·12→13, 제목 24→26, 첫 제목 28→30), 본문 글자 색 한 단계 진하게·연한 회색 글씨 진하게, 맨 아래 링크·전화·이메일·지도 링크·작은 버튼 누르는 높이 44px 이상(맨 위 상담 예약 40), 모서리 카드 20·큰 버튼 16·작은 버튼 12·꼬리표 8로 정리, 사진·썸네일 21개에 설명 글(alt)
+  버전: v2.8.1 (2026-11-29) — 하단에 사업자 정보(상호 마음온·대표자 김지연·사업자등록번호 391-08-02477·사업장 주소·이메일)와 개인정보처리방침(/privacy) 링크, 회사 이름 "(주) 마음온" → "마음온"(개인사업자)
+  v2.8.0 (2026-11-29) — 토스 디자인 기준으로 글자·누르는 곳 손보기: 글자 크기를 토스 단계로(본문 16→17, 설명 14→15, 꼬리표 11·12→13, 제목 24→26, 첫 제목 28→30), 본문 글자 색 한 단계 진하게·연한 회색 글씨 진하게, 맨 아래 링크·전화·이메일·지도 링크·작은 버튼 누르는 높이 44px 이상(맨 위 상담 예약 40), 모서리 카드 20·큰 버튼 16·작은 버튼 12·꼬리표 8로 정리, 사진·썸네일 21개에 설명 글(alt)
   v2.7.7 (2026-11-28) — 방문 통계에서 대표님 기기 빼기: 주소 뒤에 ?notrack 을 붙여 한 번 열면 그 기기는 구글 애널리틱스에 안 잡힘(?track 으로 되돌림, 기기·브라우저마다 따로)
   v2.7.6 (2026-11-27) — 김현지 센터장 소개 '마음숲 대전/둔산'의 '대전/둔산'에 네이버 지도 링크(naver.me/IIDq75dh)
   v2.7.5 (2026-11-27) — 코치 소개: 장서연·표태연 코치는 맨 앞 두 자리에 고정, 나머지 8명만 순서 섞음
@@ -49,7 +50,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.8.0">
+  <meta name="version" content="v2.8.1">
   <title>마음숲심리코칭 | 분당 심리상담·분당 심리코칭 · 등교거부·무기력 자녀 부모상담 · 김지연 박사</title>
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -102,10 +103,9 @@
     "분당 마음숲",
     "분당 마음숲심리코칭",
     "마음숲 심리코칭 분당",
-    "마음온",
-    "(주) 마음온"
+    "마음온"
    ],
-   "legalName": "(주) 마음온",
+   "legalName": "마음온",
    "url": "https://maumsoop.com/",
    "logo": "https://maumsoop.com/icon-512.png",
    "image": "https://maumsoop.com/og.png",
@@ -562,11 +562,12 @@
     .info-row a{color:var(--brand);font-weight:600;padding:12px 0}
     .info-row small{display:block;font-size:15px;color:var(--g600);margin-top:4px}
 
-    /* 하단 정보: 회사 이름은 한 줄에 홀로, 검색 키워드·전화는 그 아래로 */
+    /* 하단 정보: 회사 이름은 한 줄에 홀로, 사업자 정보·검색 키워드·전화는 그 아래로 */
     footer{background:var(--g100);padding:32px 0 40px;font-size:15px;color:var(--g600)}
     footer .links{display:flex;gap:0 20px;flex-wrap:wrap;margin-bottom:20px}
     footer .links a{color:var(--g700);font-weight:500;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
     .ft-corp{font-size:15px;font-weight:600;color:var(--g700)}
+    .ft-biz{margin-top:6px;font-size:13px;line-height:1.7;color:var(--g600)}
     .ft-kw{margin-top:6px;font-size:13px;line-height:1.7;color:var(--g600)}
     .ft-ver{margin-top:12px;font-size:13px;color:var(--g600)}
     .ft-note{margin-top:4px;font-size:13px;color:var(--g600)}
@@ -834,11 +835,13 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
         <a href="https://talk.naver.com/W48RC8" target="_blank" rel="noopener">상담 예약</a>
         <a href="#notices">공지사항</a>
         <a href="#faq">자주 묻는 질문</a>
+        <a href="/privacy"><b>개인정보처리방침</b></a>
         <a href="?coach" id="coachLink">코치용 화면</a>
       </div>
-      <p class="ft-corp">(주) 마음온</p>
+      <p class="ft-corp">마음온</p>
+      <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업장 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.8.0 · 2026.11.29</p>
+      <p class="ft-ver">v2.8.1 · 2026.11.29</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>

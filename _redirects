@@ -1,3 +1,6 @@
 # 예전 홈페이지 주소(윅스 maumbichin.com)로 오면 새 홈페이지로 영구 이동 · v1.0 (2026-11-10)
 https://maumbichin.com/*      https://maumsoop.com/  301!
 https://www.maumbichin.com/*  https://maumsoop.com/  301!
+
+# 개인정보처리방침 짧은 주소 · v2.8.1 (2026-11-29)
+/privacy  /privacy.html  200
