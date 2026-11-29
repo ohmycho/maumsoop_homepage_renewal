@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.8.2 (2026-11-29) — 새로고침: 맨 위 '상담 예약' 왼쪽에 동그란 화살표 버튼(누르면 휴대폰 저장본을 지우고 최신 화면으로), 새 버전이 올라오면 화면 아래에 '새 버전이 나왔어요 [새로 적용]' 알림
+  버전: v2.9.0 (2026-11-29) — 스크롤 줄이기: 첫 화면 아래 바로가기 줄(영상·상담 안내·코치·오시는 길), 전체 영상 처음 3개만(예전 5개, 더 보기는 10개씩 그대로), 회원 전용 강의 카드를 옆으로 넘기기
+  v2.8.2 (2026-11-29) — 새로고침: 맨 위 '상담 예약' 왼쪽에 동그란 화살표 버튼(누르면 휴대폰 저장본을 지우고 최신 화면으로), 새 버전이 올라오면 화면 아래에 '새 버전이 나왔어요 [새로 적용]' 알림
   v2.8.1 (2026-11-29) — 하단에 사업자 정보(상호 마음온·대표자 김지연·사업자등록번호 391-08-02477·사업장 주소·이메일)와 개인정보처리방침(/privacy) 링크, 회사 이름 "(주) 마음온" → "마음온"(개인사업자)
   v2.8.0 (2026-11-29) — 토스 디자인 기준으로 글자·누르는 곳 손보기: 글자 크기를 토스 단계로(본문 16→17, 설명 14→15, 꼬리표 11·12→13, 제목 24→26, 첫 제목 28→30), 본문 글자 색 한 단계 진하게·연한 회색 글씨 진하게, 맨 아래 링크·전화·이메일·지도 링크·작은 버튼 누르는 높이 44px 이상(맨 위 상담 예약 40), 모서리 카드 20·큰 버튼 16·작은 버튼 12·꼬리표 8로 정리, 사진·썸네일 21개에 설명 글(alt)
   v2.7.7 (2026-11-28) — 방문 통계에서 대표님 기기 빼기: 주소 뒤에 ?notrack 을 붙여 한 번 열면 그 기기는 구글 애널리틱스에 안 잡힘(?track 으로 되돌림, 기기·브라우저마다 따로)
@@ -51,7 +52,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.8.2">
+  <meta name="version" content="v2.9.0">
   <title>마음숲심리코칭 | 분당 심리상담·분당 심리코칭 · 등교거부·무기력 자녀 부모상담 · 김지연 박사</title>
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -495,8 +496,13 @@
     .nitem small{font-size:15px;color:var(--g600)}
     .nitem.is-closed strong{color:var(--g500)}
     .nitem .ic{color:var(--g400)}
-    .courses{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
-    .course{background:#fff;border-radius:16px;overflow:hidden}
+    /* 회원 전용 강의: 옆으로 넘기는 카드 (v2.9.0) */
+    .courses{display:flex;gap:12px;margin:0 -20px 20px;padding:0 20px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+    .courses::-webkit-scrollbar{display:none}
+    .course{flex:0 0 85%;max-width:340px;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .course:only-child{flex-basis:100%;max-width:none}
+    .course-body{flex:1;display:flex;flex-direction:column}
+    .course-empty{flex:1}
     .course-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:var(--g200)}
     .course-thumb img{width:100%;height:100%;object-fit:cover}
     .free-badge{position:absolute;left:10px;top:10px;font-size:13px;font-weight:600;background:var(--brand);color:#fff;padding:3px 8px;border-radius:8px}
@@ -505,7 +511,7 @@
     .course-body p{font-size:15px;color:var(--g800)}
     .course-meta{display:flex;align-items:center;gap:4px;font-size:15px;color:var(--g600);margin-top:8px}
     .course-meta .ic{width:14px;height:14px}
-    .course-acts{display:flex;gap:8px;margin-top:14px}
+    .course-acts{display:flex;gap:8px;margin-top:auto;padding-top:14px}
     .course-acts .btn{flex:1}
     .course-empty{padding:20px;text-align:center;font-size:15px;color:var(--g600);background:#fff;border-radius:16px;margin-bottom:20px}
     .svc-badge{display:inline-flex;align-items:center;gap:4px;height:40px;font-size:13px;font-weight:600;color:var(--brand);background:var(--brand-50);padding:0 10px;border-radius:8px;white-space:nowrap}
@@ -550,6 +556,11 @@
     .talk-line:active{background:var(--g100)}
     .talk-line b{font-weight:700;color:var(--brand)}
     .hero .talk-line{margin-top:16px}
+    /* 바로가기 줄 (v2.9.0): 누르면 그 구역으로 이동 */
+    .quick-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+    .quick-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--brand-50);color:var(--brand);font-size:15px;font-weight:600;text-align:center}
+    .quick-nav a:active{background:var(--brand-100)}
+    main section[id]{scroll-margin-top:64px}
 
     /* 코치 소개 */
     .lead-coach{display:flex;gap:16px;align-items:center;padding:20px;border-radius:var(--r-card);background:var(--g50);margin-bottom:12px}
@@ -659,6 +670,12 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
         </div>
         <div class="chips" id="catChips" role="tablist" aria-label="주제"></div>
         <a class="talk-line press" href="https://talk.maumsoop.com/?from=home" target="_blank" rel="noopener"><span class="emo" aria-hidden="true">🌙</span>찾기 어려우면 <b>마음숲 토크</b>에 털어놓기 →</a>
+        <nav class="quick-nav hide-on-search" aria-label="바로가기">
+          <a href="#library" class="press">영상</a>
+          <a href="#services" class="press">상담 안내</a>
+          <a href="#coaches" class="press">코치</a>
+          <a href="#contact" class="press">오시는 길</a>
+        </nav>
       </div>
     </section>
 
@@ -857,7 +874,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <p class="ft-corp">마음온</p>
       <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업장 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.8.2 · 2026.11.29</p>
+      <p class="ft-ver">v2.9.0 · 2026.11.29</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
@@ -920,7 +937,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
     const NOTICE_PAGE = 2, NOTICE_MAX = 5;
     const NBAR_MAX = 3;      // 맨 위 '진행 중' 띠에 바로 보이는 공지 수 (넘으면 '더 보기')
     let NOTICES = [], ACTIVE = [], noticeShown = NOTICE_PAGE;
-    const PAGE = 5;   // 전체 영상: 처음 5개 (v2.4.2), '영상 더 보기'는 10개씩
+    const PAGE = 3;   // 전체 영상: 처음 3개 (v2.9.0, 예전 5개), '영상 더 보기'는 10개씩
     const isCoach = /[?&]coach\b/.test(location.search) || location.hash === "#coach";
     if (isCoach) document.body.classList.add("coach");
 
