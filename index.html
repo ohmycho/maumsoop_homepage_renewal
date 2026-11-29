@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.10.1 (2026-11-29) — 첫 화면 영상 수를 유튜브 채널 전체(멤버십 포함) 614개로: "영상 614개 (멤버십 영상 포함)". 숫자는 CHANNEL_VIDEOS 한 곳에서 고침(공개 461 + 멤버십 153, 2026-11-29 채널 기준). '전체 영상 n개'는 목록에서 볼 수 있는 공개 영상 수 그대로
+  버전: v2.11.0 (2026-11-29) — 첫 화면 정돈: 검색창·주제 알약·마음숲 토크를 연회색 상자 하나로 묶음(안쪽은 흰색), 바로가기 4개는 위아래 가는 줄 사이 글씨 메뉴로, 첫 화면 문구의 "(멤버십 영상 포함)" 뺌(숫자 614는 그대로)
+  v2.10.1 (2026-11-29) — 첫 화면 영상 수를 유튜브 채널 전체(멤버십 포함) 614개로: "영상 614개 (멤버십 영상 포함)". 숫자는 CHANNEL_VIDEOS 한 곳에서 고침(공개 461 + 멤버십 153, 2026-11-29 채널 기준). '전체 영상 n개'는 목록에서 볼 수 있는 공개 영상 수 그대로
   v2.10.0 (2026-11-29) — 앵커 메뉴(ccomss.com처럼): 휴대폰은 맨 위 ☰ 누르면 구역 메뉴가 펼쳐지고, PC(1024px 이상)는 맨 위 막대에 메뉴가 늘 보이며 지금 보는 구역을 초록으로 표시. 메뉴: 영상·회원 강의·상담 안내·소식(공지 있을 때만)·코치·자주 묻는 질문·오시는 길
   v2.9.0 (2026-11-29) — 스크롤 줄이기: 첫 화면 아래 바로가기 줄(영상·상담 안내·코치·오시는 길), 전체 영상 처음 3개만(예전 5개, 더 보기는 10개씩 그대로), 회원 전용 강의 카드를 옆으로 넘기기
   v2.8.2 (2026-11-29) — 새로고침: 맨 위 '상담 예약' 왼쪽에 동그란 화살표 버튼(누르면 휴대폰 저장본을 지우고 최신 화면으로), 새 버전이 올라오면 화면 아래에 '새 버전이 나왔어요 [새로 적용]' 알림
@@ -54,7 +55,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.10.1">
+  <meta name="version" content="v2.11.0">
   <title>마음숲심리코칭 | 분당 심리상담·분당 심리코칭 · 등교거부·무기력 자녀 부모상담 · 김지연 박사</title>
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -578,12 +579,20 @@
     .talk-line{display:block;margin-top:12px;padding:13px 16px;border-radius:var(--r-btn);background:var(--g50);color:var(--g700);font-size:15px;line-height:1.5;text-align:center;text-decoration:none}
     .talk-line:active{background:var(--g100)}
     .talk-line b{font-weight:700;color:var(--brand)}
-    .hero .talk-line{margin-top:16px}
-    .hero-note{white-space:nowrap}
     /* 바로가기 줄 (v2.9.0): 누르면 그 구역으로 이동 */
-    .quick-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-    .quick-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--brand-50);color:var(--brand);font-size:15px;font-weight:600;text-align:center}
-    .quick-nav a:active{background:var(--brand-100)}
+    /* 찾기 상자 (v2.11.0): 연회색 상자 안에 흰 검색창·흰 알약, 맨 아래 가는 줄 + 마음숲 토크 한 줄 */
+    .find-card{background:var(--g100);border-radius:var(--r-card);padding:16px 16px 0}
+    .find-card .search input{background:#fff}
+    .find-card .chips{padding:12px 16px 4px;margin:0 -16px}
+    .find-card .chip{background:#fff}
+    .find-card .chip.on{background:var(--brand)}
+    .find-card .talk-line{background:none;margin:8px 0 0;padding:12px 0 14px;border-top:1px solid var(--g200);border-radius:0}
+    .find-card .talk-line:active{background:none;opacity:.7}
+    /* 바로가기 줄: 위아래 가는 줄 사이 글씨 메뉴 */
+    .quick-nav{display:flex;margin-top:16px;border-top:1px solid var(--g200);border-bottom:1px solid var(--g200)}
+    .quick-nav a{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:15px;font-weight:600;color:var(--g700);text-align:center}
+    .quick-nav a+a::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:var(--g200)}
+    .quick-nav a:active{color:var(--brand);background:var(--g50)}
     main section[id]{scroll-margin-top:64px}
 
     /* 코치 소개 */
@@ -690,14 +699,17 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <div class="wrap">
         <p class="hero-eyebrow">부모가 편안해지면, 아이는 살아납니다</p>
         <h1>어떤 고민으로 오셨어요?</h1>
-        <p>김지연 박사와 마음숲 코치들이 만든 영상 <b id="totalCount">614</b>개 <span class="hero-note">(멤버십 영상 포함)</span>에서 우리 집 이야기를 찾아보세요.</p>
-        <div class="search" id="searchBox">
-          <i data-i="search"></i>
-          <input type="search" id="searchInput" placeholder="예: 등교거부, 스마트폰, 자존감" aria-label="고민 검색" autocomplete="off">
-          <button class="clear" id="clearBtn" aria-label="검색어 지우기"><i data-i="x" class="sm"></i></button>
+        <p>김지연 박사와 마음숲 코치들이 만든 영상 <b id="totalCount">614</b>개에서 우리 집 이야기를 찾아보세요.</p>
+        <!-- 찾기 상자 (v2.11.0): 검색·주제·마음숲 토크를 한 묶음으로 -->
+        <div class="find-card">
+          <div class="search" id="searchBox">
+            <i data-i="search"></i>
+            <input type="search" id="searchInput" placeholder="예: 등교거부, 스마트폰, 자존감" aria-label="고민 검색" autocomplete="off">
+            <button class="clear" id="clearBtn" aria-label="검색어 지우기"><i data-i="x" class="sm"></i></button>
+          </div>
+          <div class="chips" id="catChips" role="tablist" aria-label="주제"></div>
+          <a class="talk-line press" href="https://talk.maumsoop.com/?from=home" target="_blank" rel="noopener"><span class="emo" aria-hidden="true">🌙</span>찾기 어려우면 <b>마음숲 토크</b>에 털어놓기 →</a>
         </div>
-        <div class="chips" id="catChips" role="tablist" aria-label="주제"></div>
-        <a class="talk-line press" href="https://talk.maumsoop.com/?from=home" target="_blank" rel="noopener"><span class="emo" aria-hidden="true">🌙</span>찾기 어려우면 <b>마음숲 토크</b>에 털어놓기 →</a>
         <nav class="quick-nav hide-on-search" aria-label="바로가기">
           <a href="#library" class="press">영상</a>
           <a href="#services" class="press">상담 안내</a>
@@ -902,7 +914,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <p class="ft-corp">마음온</p>
       <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업장 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.10.1 · 2026.11.29</p>
+      <p class="ft-ver">v2.11.0 · 2026.11.29</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
