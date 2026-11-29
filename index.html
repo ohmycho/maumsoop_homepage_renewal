@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.10.0 (2026-11-29) — 앵커 메뉴(ccomss.com처럼): 휴대폰은 맨 위 ☰ 누르면 구역 메뉴가 펼쳐지고, PC(1024px 이상)는 맨 위 막대에 메뉴가 늘 보이며 지금 보는 구역을 초록으로 표시. 메뉴: 영상·회원 강의·상담 안내·소식(공지 있을 때만)·코치·자주 묻는 질문·오시는 길
+  버전: v2.10.1 (2026-11-29) — 첫 화면 영상 수를 유튜브 채널 전체(멤버십 포함) 614개로: "영상 614개 (멤버십 영상 포함)". 숫자는 CHANNEL_VIDEOS 한 곳에서 고침(공개 461 + 멤버십 153, 2026-11-29 채널 기준). '전체 영상 n개'는 목록에서 볼 수 있는 공개 영상 수 그대로
+  v2.10.0 (2026-11-29) — 앵커 메뉴(ccomss.com처럼): 휴대폰은 맨 위 ☰ 누르면 구역 메뉴가 펼쳐지고, PC(1024px 이상)는 맨 위 막대에 메뉴가 늘 보이며 지금 보는 구역을 초록으로 표시. 메뉴: 영상·회원 강의·상담 안내·소식(공지 있을 때만)·코치·자주 묻는 질문·오시는 길
   v2.9.0 (2026-11-29) — 스크롤 줄이기: 첫 화면 아래 바로가기 줄(영상·상담 안내·코치·오시는 길), 전체 영상 처음 3개만(예전 5개, 더 보기는 10개씩 그대로), 회원 전용 강의 카드를 옆으로 넘기기
   v2.8.2 (2026-11-29) — 새로고침: 맨 위 '상담 예약' 왼쪽에 동그란 화살표 버튼(누르면 휴대폰 저장본을 지우고 최신 화면으로), 새 버전이 올라오면 화면 아래에 '새 버전이 나왔어요 [새로 적용]' 알림
   v2.8.1 (2026-11-29) — 하단에 사업자 정보(상호 마음온·대표자 김지연·사업자등록번호 391-08-02477·사업장 주소·이메일)와 개인정보처리방침(/privacy) 링크, 회사 이름 "(주) 마음온" → "마음온"(개인사업자)
@@ -53,7 +54,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.10.0">
+  <meta name="version" content="v2.10.1">
   <title>마음숲심리코칭 | 분당 심리상담·분당 심리코칭 · 등교거부·무기력 자녀 부모상담 · 김지연 박사</title>
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -578,6 +579,7 @@
     .talk-line:active{background:var(--g100)}
     .talk-line b{font-weight:700;color:var(--brand)}
     .hero .talk-line{margin-top:16px}
+    .hero-note{white-space:nowrap}
     /* 바로가기 줄 (v2.9.0): 누르면 그 구역으로 이동 */
     .quick-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
     .quick-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--brand-50);color:var(--brand);font-size:15px;font-weight:600;text-align:center}
@@ -688,7 +690,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <div class="wrap">
         <p class="hero-eyebrow">부모가 편안해지면, 아이는 살아납니다</p>
         <h1>어떤 고민으로 오셨어요?</h1>
-        <p>김지연 박사와 마음숲 코치들이 만든 영상 <b id="totalCount">410</b>개에서 우리 집 이야기를 찾아보세요.</p>
+        <p>김지연 박사와 마음숲 코치들이 만든 영상 <b id="totalCount">614</b>개 <span class="hero-note">(멤버십 영상 포함)</span>에서 우리 집 이야기를 찾아보세요.</p>
         <div class="search" id="searchBox">
           <i data-i="search"></i>
           <input type="search" id="searchInput" placeholder="예: 등교거부, 스마트폰, 자존감" aria-label="고민 검색" autocomplete="off">
@@ -900,7 +902,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <p class="ft-corp">마음온</p>
       <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업장 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.10.0 · 2026.11.29</p>
+      <p class="ft-ver">v2.10.1 · 2026.11.29</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
@@ -963,6 +965,8 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
     const NOTICE_PAGE = 2, NOTICE_MAX = 5;
     const NBAR_MAX = 3;      // 맨 위 '진행 중' 띠에 바로 보이는 공지 수 (넘으면 '더 보기')
     let NOTICES = [], ACTIVE = [], noticeShown = NOTICE_PAGE;
+    // 첫 화면 영상 수 = 유튜브 채널 전체 영상(공개 461 + 멤버십 153). 2026-11-29 채널에서 센 숫자. 영상이 늘면 여기만 고치면 됨
+    const CHANNEL_VIDEOS = 614;
     const PAGE = 3;   // 전체 영상: 처음 3개 (v2.9.0, 예전 5개), '영상 더 보기'는 10개씩
     const isCoach = /[?&]coach\b/.test(location.search) || location.hash === "#coach";
     if (isCoach) document.body.classList.add("coach");
@@ -1276,7 +1280,6 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
     function setVideos(list) {
       VIDEOS = list;
       byId = Object.fromEntries(VIDEOS.map(v => [v.id, v]));
-      $("totalCount").textContent = VIDEOS.length;
       renderFeatured(); renderLibrary();
     }
     // 시트 CSV → 영상 목록 (지난번 받은 CSV를 기기에 저장해 두었다가 열자마자 먼저 그림)
@@ -1509,8 +1512,8 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
     addEventListener("load", () => { syncMenuItems(); markMenu(); });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkNewVersion(); });
     hydrateIcons();
+    $("totalCount").textContent = CHANNEL_VIDEOS;
     try { const c = localStorage.getItem(VCACHE); if (c) applyVideoCSV(c); } catch (e) {}
-    $("totalCount").textContent = VIDEOS.length || "400여";
     renderChips(); renderKeywords(); renderFeatured(); renderLibrary(); renderCoachPhotos();
     loadManaged();
     loadVideoSheet();
