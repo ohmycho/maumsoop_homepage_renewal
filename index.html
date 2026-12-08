@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.14.1 (2026-11-30) — 이진 센터장 소개 "초등 · 꼼즈광교 대표" → "초등 · 꼼즈광교"(휴대폰에서 줄바꿈 안 되게)
+  버전: v2.14.2 (2026-12-08) — maumsoop.com/#coaches 처럼 주소 끝 #구역으로 들어오면, 영상 목록 등이 늦게 그려져도 그 구역에 제대로 멈추게 함(직접 스크롤하면 바로 놓아 줌)
+  v2.14.1 (2026-11-30) — 이진 센터장 소개 "초등 · 꼼즈광교 대표" → "초등 · 꼼즈광교"(휴대폰에서 줄바꿈 안 되게)
   v2.14.0 (2026-11-30) — 직업 이름 "마음숲 전문코치" → "마인드 가드너"(김승희·강송희·김보윤·김경은 코치), 코치 소개 아래에 뜻 한 줄: "마인드 가드너는 마음숲에서 심리코칭 교육과 내면 치유 과정을 거쳐, 부모와 아이의 마음이 다시 자라도록 돕는 코치예요."
   v2.13.1 (2026-11-30) — 김유정 코치 분야: 마음숲 전문코치 → 북코칭
   v2.13.0 (2026-11-29) — 코치 소개: 전문가 과정 다섯 분(김승희·김유정·강송희·김보윤·김경은) "○○○ 선생님 / 전문가 과정" → "○○○ 코치 / 마음숲 전문코치" (장서연·표태연 코치, 장효청 교수, 이진·김현지 센터장은 그대로)
@@ -62,7 +63,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.14.1">
+  <meta name="version" content="v2.14.2">
   <title>마음숲심리코칭 | 분당 심리상담·분당 심리코칭 · 등교거부·무기력 자녀 부모상담 · 김지연 박사</title>
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -934,7 +935,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <p class="ft-corp">마음온</p>
       <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업장 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.14.1 · 2026.11.30</p>
+      <p class="ft-ver">v2.14.2 · 2026.12.08</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
@@ -1557,6 +1558,23 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
     }
     addEventListener("scroll", () => { if (!menuTick) { menuTick = true; requestAnimationFrame(markMenu); } }, { passive: true });
     addEventListener("load", () => { syncMenuItems(); markMenu(); });
+
+    /* ---------- 주소 끝 #구역 으로 들어왔을 때 자리 지키기 (v2.14.2) ----------
+       영상 목록·공지·강의가 늦게 그려지면서 위쪽이 길어져 화면이 엉뚱한 곳에 멈추던 문제.
+       처음 몇 초 동안 화면 길이가 바뀔 때마다 그 구역으로 다시 맞춤. 사용자가 직접 스크롤하면 바로 멈춤 */
+    (function keepHashSpot() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const t = id && document.getElementById(id);
+      if (!t || !("ResizeObserver" in window)) return;
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      let done = false;
+      const stop = () => { if (done) return; done = true; ro.disconnect(); ["wheel", "touchstart", "keydown", "mousedown"].forEach(ev => removeEventListener(ev, stop)); };
+      const fix = () => { if (!done) t.scrollIntoView({ block: "start" }); };
+      const ro = new ResizeObserver(fix);
+      ro.observe(document.body);
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(ev => addEventListener(ev, stop, { passive: true }));
+      fix(); setTimeout(stop, 6000);
+    })();
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkNewVersion(); });
     hydrateIcons();
     $("totalCount").textContent = CHANNEL_VIDEOS;
