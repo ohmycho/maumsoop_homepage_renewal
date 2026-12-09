@@ -1,4 +1,4 @@
-# 마음숲심리코칭 (maumsoop.com) · v1.0 (2026-11-10)
+# 마음숲심리코칭 (maumsoop.com) · v1.1 (2026-12-09) — AI 검색 봇 추가(Applebot·Bing·Perplexity-User·Meta 등)
 # 검색엔진과 AI 검색(ChatGPT, Claude, Perplexity, Gemini, 네이버 등) 모두 허용
 User-agent: *
 Allow: /
@@ -31,6 +31,24 @@ User-agent: PerplexityBot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://maumsoop.com/sitemap.xml

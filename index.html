@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.14.4 (2026-12-09) — 맨 위 공지 '전체 n' 목록은 제목만(한 줄 요약 뺌), 제목을 누르면 자세한 내용
+  버전: v2.15.0 (2026-12-09) — AI 검색 최적화 다시: 구조화 데이터에 웹페이지(수정일)·센터 사진(center.jpg)·코치 11명·연락 창구·멤버십 가격·마음숲 라이브러리/토크 사이트·김지연 박사 소개, 자주 묻는 질문 3개 추가(멤버십 가격·마인드 가드너·라이브러리와 토크), 설명의 영상 수 460여 개, llms.txt·robots.txt·sitemap.xml 새로
+  v2.14.4 (2026-12-09) — 맨 위 공지 '전체 n' 목록은 제목만(한 줄 요약 뺌), 제목을 누르면 자세한 내용
   v2.14.3 (2026-12-09) — 코치 소개에 임지영 코치(마인드 가드너, coach-12.jpg) 추가
   v2.14.2 (2026-12-08) — maumsoop.com/#coaches 처럼 주소 끝 #구역으로 들어오면, 영상 목록 등이 늦게 그려져도 그 구역에 제대로 멈추게 함(직접 스크롤하면 바로 놓아 줌)
   v2.14.1 (2026-11-30) — 이진 센터장 소개 "초등 · 꼼즈광교 대표" → "초등 · 꼼즈광교"(휴대폰에서 줄바꿈 안 되게)
@@ -65,7 +66,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.14.4">
+  <meta name="version" content="v2.15.0">
   <title>마음숲심리코칭 | 분당 심리상담·분당 심리코칭 · 등교거부·무기력 자녀 부모상담 · 김지연 박사</title>
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -107,6 +108,21 @@
    }
   },
   {
+   "@type": "WebPage",
+   "@id": "https://maumsoop.com/#webpage",
+   "url": "https://maumsoop.com/",
+   "name": "마음숲심리코칭 | 분당 심리상담·분당 심리코칭",
+   "inLanguage": "ko-KR",
+   "isPartOf": {
+    "@id": "https://maumsoop.com/#website"
+   },
+   "about": {
+    "@id": "https://maumsoop.com/#org"
+   },
+   "primaryImageOfPage": "https://maumsoop.com/center.jpg",
+   "dateModified": "2026-12-09"
+  },
+  {
    "@type": [
     "Organization",
     "ProfessionalService"
@@ -123,7 +139,10 @@
    "legalName": "마음온",
    "url": "https://maumsoop.com/",
    "logo": "https://maumsoop.com/icon-512.png",
-   "image": "https://maumsoop.com/og.png",
+   "image": [
+    "https://maumsoop.com/center.jpg",
+    "https://maumsoop.com/og.png"
+   ],
    "slogan": "부모가 편안해지면 아이는 살아납니다",
    "description": "분당 정자동에 있는 분당 심리상담·분당 심리코칭 센터(분당 마음숲). 김지연 박사와 마음숲 코치들이 등교거부·자퇴·은둔, 스마트폰·게임, 무기력·학습부진 등 자녀 문제로 힘든 부모와 청소년을 돕는 심리코칭 센터. 분당 정자동 대면 개인상담, 온라인(줌) 단체상담·부모치유학교, 청소년 학생상담, 유튜브 채널과 멤버십 강의를 운영합니다.",
    "telephone": "+82-31-205-5015",
@@ -184,7 +203,7 @@
    "sameAs": [
     "https://www.youtube.com/@maumsoop",
     "https://www.youtube.com/channel/UC5x_pbRX9s0YQGwUbP79USw",
-    "http://pf.kakao.com/_mdxkxib",
+    "https://pf.kakao.com/_mdxkxib",
     "https://talk.naver.com/W48RC8"
    ],
    "hasOfferCatalog": {
@@ -216,7 +235,133 @@
       }
      }
     ]
-   }
+   },
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "상담 예약",
+     "telephone": "+82-31-205-5015",
+     "availableLanguage": "ko",
+     "url": "https://talk.naver.com/W48RC8"
+    },
+    {
+     "@type": "ContactPoint",
+     "contactType": "카카오톡 문의",
+     "url": "https://pf.kakao.com/_mdxkxib/chat",
+     "availableLanguage": "ko"
+    }
+   ],
+   "employee": [
+    {
+     "@id": "https://maumsoop.com/#kimjiyeon"
+    },
+    {
+     "@type": "Person",
+     "name": "장서연",
+     "jobTitle": "코치 · 학습코칭",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "표태연",
+     "jobTitle": "코치 · 마음챙김·명상",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "장효청",
+     "jobTitle": "교수 · 협력코치·이주민",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "이진",
+     "jobTitle": "센터장 · 초등·꼼즈광교",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "김현지",
+     "jobTitle": "센터장 · 마음숲 대전/둔산",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "김유정",
+     "jobTitle": "코치 · 북코칭",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "김승희",
+     "jobTitle": "코치 · 마인드 가드너",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "강송희",
+     "jobTitle": "코치 · 마인드 가드너",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "김보윤",
+     "jobTitle": "코치 · 마인드 가드너",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "김경은",
+     "jobTitle": "코치 · 마인드 가드너",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "임지영",
+     "jobTitle": "코치 · 마인드 가드너",
+     "worksFor": {
+      "@id": "https://maumsoop.com/#org"
+     }
+    }
+   ],
+   "owns": [
+    {
+     "@id": "https://library.maumsoop.com/#website"
+    },
+    {
+     "@id": "https://talk.maumsoop.com/#website"
+    }
+   ],
+   "makesOffer": [
+    {
+     "@type": "Offer",
+     "name": "마음숲심리코칭 유튜브 멤버십",
+     "url": "https://www.youtube.com/channel/UC5x_pbRX9s0YQGwUbP79USw/join",
+     "price": "8990",
+     "priceCurrency": "KRW",
+     "description": "월 8,990원(웹·PC·안드로이드에서 가입 기준). 2027년 1월 10일(예정)부터 새로 가입하는 분은 월 9,990원이며, 이미 가입한 회원은 가입한 가격이 유지됩니다. 아이폰 유튜브 앱 안에서 가입하면 애플 수수료가 더해져 더 비쌉니다."
+    }
+   ]
   },
   {
    "@type": "Person",
@@ -226,7 +371,19 @@
    "jobTitle": "대표 코치",
    "worksFor": {
     "@id": "https://maumsoop.com/#org"
-   }
+   },
+   "image": "https://maumsoop.com/coach-1.jpg",
+   "description": "마음숲심리코칭 대표 코치. '부모가 편안해지면 아이는 살아납니다'라는 생각으로 등교거부·자퇴·은둔, 무기력·학습부진 등 자녀 문제로 힘든 부모의 마음부터 살피는 심리코칭을 하며, 유튜브 채널 마음숲심리코칭을 운영합니다.",
+   "sameAs": [
+    "https://www.youtube.com/@maumsoop"
+   ],
+   "knowsAbout": [
+    "부모 심리코칭",
+    "등교거부",
+    "청소년 무기력",
+    "부모 내면치유",
+    "독서치유"
+   ]
   },
   {
    "@type": "FAQPage",
@@ -282,6 +439,30 @@
     },
     {
      "@type": "Question",
+     "name": "유튜브 멤버십 가격은 얼마인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "월 8,990원입니다(웹·PC·안드로이드에서 가입 기준). 2027년 1월 10일(예정)부터 새로 가입하시는 분은 월 9,990원이고, 이미 가입한 회원은 가입한 가격이 그대로 유지돼요. 아이폰 유튜브 앱 안에서 가입하면 애플 수수료가 더해져 더 비싸니, 아이폰을 쓰셔도 사파리·크롬 같은 웹 브라우저에서 가입해 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "마인드 가드너는 누구인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "마음숲에서 심리코칭 교육과 내면 치유 과정을 거쳐, 부모와 아이의 마음이 다시 자라도록 돕는 코치예요. 김승희·강송희·김보윤·김경은·임지영 코치가 있으며, 김지연 박사와 함께 상담합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "마음숲 라이브러리와 마음숲 토크는 무엇인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "마음숲 라이브러리(library.maumsoop.com)는 고민별로 마음숲 유튜브 영상을 찾아보는 곳이고, 마음숲 토크(talk.maumsoop.com)는 고민을 편하게 털어놓으면 맞는 영상과 상담을 안내해 주는 AI 상담 도우미예요."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "이름이 비슷한 센터가 있던데, 같은 곳인가요?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -297,12 +478,34 @@
      }
     }
    ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://library.maumsoop.com/#website",
+   "url": "https://library.maumsoop.com/",
+   "name": "마음숲 라이브러리",
+   "description": "고민별로 마음숲심리코칭 유튜브 영상을 찾아보는 곳",
+   "publisher": {
+    "@id": "https://maumsoop.com/#org"
+   },
+   "inLanguage": "ko-KR"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://talk.maumsoop.com/#website",
+   "url": "https://talk.maumsoop.com/",
+   "name": "마음숲 토크",
+   "description": "부모님이 고민을 편하게 털어놓고 맞는 영상과 상담을 안내받는 AI 상담 도우미",
+   "publisher": {
+    "@id": "https://maumsoop.com/#org"
+   },
+   "inLanguage": "ko-KR"
   }
  ]
 }
 </script>
 
-  <meta name="description" content="분당 심리상담·분당 심리코칭 센터 분당 마음숲(마음숲심리코칭). 등교거부·자퇴·은둔, 스마트폰, 무기력, 부모 내면치유까지 김지연 박사와 마음숲 코치들의 부모·청소년 심리상담(분당 정자동 대면, 온라인 단체상담)과 고민별 무료 영상 400여 개를 한곳에서 찾아보세요.">
+  <meta name="description" content="분당 심리상담·분당 심리코칭 센터 분당 마음숲(마음숲심리코칭). 등교거부·자퇴·은둔, 스마트폰, 무기력, 부모 내면치유까지 김지연 박사와 마음숲 코치들의 부모·청소년 심리상담(분당 정자동 대면, 온라인 단체상담)과 고민별 무료 영상 460여 개를 한곳에서 찾아보세요.">
           <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
           <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
   <style>
@@ -900,6 +1103,9 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
           <details class="faq-item"><summary>상담 예약은 어떻게 하나요?</summary><p>이 페이지의 &#x27;상담 예약&#x27; 버튼(네이버 톡톡)이나 &#x27;카톡 문의&#x27; 버튼으로 남겨 주세요. 전화(031-205-5015, 010-2660-5015)는 상담 중에는 받지 못하니 문자를 남겨 주시면 연락드립니다. 고민에 맞춰 인지적·정서적 배경을 고려해 코치를 배정합니다.</p></details>
           <details class="faq-item"><summary>멀리 살아서 센터에 가기 어려워요.</summary><p>온라인(줌)으로 진행하는 단체상담·부모치유학교는 지역에 상관없이 참여할 수 있어요. 먼저 고민에 맞는 무료 영상과 유튜브 멤버십 강의로 시작하셔도 좋습니다.</p></details>
           <details class="faq-item"><summary>유튜브 멤버십에는 무엇이 있나요?</summary><p>마음숲심리코칭 유튜브 채널 멤버십으로 운영하며, 공개 영상보다 깊은 회원 전용 강의, 강의를 보고 막힌 부분을 질문하는 회원 전용 라이브 Q&amp;A, 직접 해 보는 강의별 워크시트가 있습니다.</p></details>
+          <details class="faq-item"><summary>유튜브 멤버십 가격은 얼마인가요?</summary><p>월 8,990원입니다(웹·PC·안드로이드에서 가입 기준). 2027년 1월 10일(예정)부터 새로 가입하시는 분은 월 9,990원이고, 이미 가입한 회원은 가입한 가격이 그대로 유지돼요. 아이폰 유튜브 앱 안에서 가입하면 애플 수수료가 더해져 더 비싸니, 아이폰을 쓰셔도 사파리·크롬 같은 웹 브라우저에서 가입해 주세요.</p></details>
+          <details class="faq-item"><summary>마인드 가드너는 누구인가요?</summary><p>마음숲에서 심리코칭 교육과 내면 치유 과정을 거쳐, 부모와 아이의 마음이 다시 자라도록 돕는 코치예요. 김승희·강송희·김보윤·김경은·임지영 코치가 있으며, 김지연 박사와 함께 상담합니다.</p></details>
+          <details class="faq-item"><summary>마음숲 라이브러리와 마음숲 토크는 무엇인가요?</summary><p>마음숲 라이브러리(library.maumsoop.com)는 고민별로 마음숲 유튜브 영상을 찾아보는 곳이고, 마음숲 토크(talk.maumsoop.com)는 고민을 편하게 털어놓으면 맞는 영상과 상담을 안내해 주는 AI 상담 도우미예요.</p></details>
           <details class="faq-item"><summary>이름이 비슷한 센터가 있던데, 같은 곳인가요?</summary><p>네, 이름이 비슷한 심리상담센터가 몇 곳 있어요. 김지연 박사가 이끄는 분당 마음숲심리코칭은 경기도 성남시 분당구 정자일로 121 더 샾 스타파크 2층 G02호(분당 정자동)에 있고, 전화는 031-205-5015, 010-2660-5015, 홈페이지는 maumsoop.com이에요. 상담 예약은 이 페이지의 상담 예약(네이버 톡톡)으로 남겨 주세요.</p></details>
           <details class="faq-item"><summary>센터 위치와 운영 시간은요?</summary><p>경기도 성남시 분당구 정자일로 121 더 샾 스타파크 2층 G02호입니다. 화~금 11:00–21:00, 토 11:00–19:00에 운영하며 일요일과 월요일은 쉽니다. 대면 상담은 예약제입니다.</p></details>
         </div>
@@ -938,7 +1144,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <p class="ft-corp">마음온</p>
       <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업장 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.14.4 · 2026.12.09</p>
+      <p class="ft-ver">v2.15.0 · 2026.12.09</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
