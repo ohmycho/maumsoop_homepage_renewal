@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.16.0 (2026-12-09) — 상담 안내에 '부부상담' 카드 추가(두 분 함께 · 예약제, 부부관계 영상 연결), 자주 묻는 질문 '상담 방식'을 네 가지로, 카톡 문의 주소 https
+  버전: v2.17.0 (2026-12-10) — 검색·AI 최적화 점검 반영: 영상 수 629(채널 기준)·전체 영상 기본값 460으로 맞춤, 구조화 데이터에 최근 공개 영상 11개(VideoObject 목록)·네이버 지도(hasMap)·수정일, 스크립트를 읽지 못하는 검색·AI 수집기용 최근 영상 목록(noscript)
+  v2.16.0 (2026-12-09) — 상담 안내에 '부부상담' 카드 추가(두 분 함께 · 예약제, 부부관계 영상 연결), 자주 묻는 질문 '상담 방식'을 네 가지로, 카톡 문의 주소 https
   v2.15.1 (2026-12-09) — 검색 키워드 꼭 넣기: 분당심리상담·분당 개인심리상담·우울증·분당부부상담·분당청소년상담·분당상담센터를 제목·설명·키워드·구조화 데이터·자주 묻는 질문에, 상담 목록(구조화 데이터)에 부부상담 추가
   v2.15.0 (2026-12-09) — AI 검색 최적화 다시: 구조화 데이터에 웹페이지(수정일)·센터 사진(center.jpg)·코치 11명·연락 창구·멤버십 가격·마음숲 라이브러리/토크 사이트·김지연 박사 소개, 자주 묻는 질문 3개 추가(멤버십 가격·마인드 가드너·라이브러리와 토크), 설명의 영상 수 460여 개, llms.txt·robots.txt·sitemap.xml 새로
   v2.14.4 (2026-12-09) — 맨 위 공지 '전체 n' 목록은 제목만(한 줄 요약 뺌), 제목을 누르면 자세한 내용
@@ -68,7 +69,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.16.0">
+  <meta name="version" content="v2.17.0">
   <title>마음숲심리코칭 | 분당심리상담·분당상담센터 · 개인·부부·청소년 상담 · 김지연 박사</title>
   <meta name="keywords" content="분당심리상담, 분당 심리상담, 분당상담센터, 분당 상담센터, 분당 개인심리상담, 분당 개인상담, 우울증, 우울증 상담, 분당부부상담, 분당 부부상담, 분당청소년상담, 분당 청소년상담, 분당 심리코칭, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -122,7 +123,10 @@
     "@id": "https://maumsoop.com/#org"
    },
    "primaryImageOfPage": "https://maumsoop.com/center.jpg",
-   "dateModified": "2026-12-09"
+   "dateModified": "2026-12-10",
+   "mainEntity": {
+    "@id": "https://maumsoop.com/#videos"
+   }
   },
   {
    "@type": [
@@ -377,7 +381,8 @@
      "priceCurrency": "KRW",
      "description": "월 8,990원(웹·PC·안드로이드에서 가입 기준). 2027년 1월 10일(예정)부터 새로 가입하는 분은 월 9,990원이며, 이미 가입한 회원은 가입한 가격이 유지됩니다. 아이폰 유튜브 앱 안에서 가입하면 애플 수수료가 더해져 더 비쌉니다."
     }
-   ]
+   ],
+   "hasMap": "https://naver.me/GLSMRS41"
   },
   {
    "@type": "Person",
@@ -516,6 +521,213 @@
     "@id": "https://maumsoop.com/#org"
    },
    "inLanguage": "ko-KR"
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://maumsoop.com/#videos",
+   "name": "마음숲심리코칭 최근 영상",
+   "description": "김지연 박사와 마음숲 코치들이 유튜브 채널 마음숲심리코칭에 올린 최근 공개 영상",
+   "numberOfItems": 11,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=VxQj5GHx8Kc",
+      "name": "부모상담 전 무엇을 준비해야 할까?｜변화가 빨랐던 세 엄마의 공통점",
+      "description": "단 세 번의 상담으로 아이의 어려움이 풀린 세 어머님의 공통점을 통해, 상담 전에 부모가 스스로 마음을 공부하고 내 상처와 아이 문제의 연결고리를 찾는 일이 왜 중요한지 이야기하는 영상입니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/VxQj5GHx8Kc/hqdefault.jpg",
+      "uploadDate": "2026-12-05T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/VxQj5GHx8Kc",
+      "url": "https://www.youtube.com/watch?v=VxQj5GHx8Kc",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=eMUJHlb-4lQ",
+      "name": "왜 긁혔을까?",
+      "description": "아이의 말 한마디나 칭찬에도 마음이 상할 때, 상대를 탓하기보다 그 말이 왜 내게 상처로 들렸는지 내 안의 해석을 살펴보는 법을 다루는 영상입니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/eMUJHlb-4lQ/hqdefault.jpg",
+      "uploadDate": "2026-11-30T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/eMUJHlb-4lQ",
+      "url": "https://www.youtube.com/watch?v=eMUJHlb-4lQ",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=FN9PJRYvNsA",
+      "name": "가족세우기 인형기법 | 내 손안의 작은 나 | 인형과 대화하기",
+      "description": "나와 대화하는 일이 막막하게 느껴질 때, 가족세우기 인형을 나로 세워 두고 마음속 감정을 바깥에 꺼내 마주하는 방법을 소개하는 영상입니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/FN9PJRYvNsA/hqdefault.jpg",
+      "uploadDate": "2026-11-22T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/FN9PJRYvNsA",
+      "url": "https://www.youtube.com/watch?v=FN9PJRYvNsA",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=FwIrafbpajE",
+      "name": "책 이야기 | 자연의 것들은 그저 자란다 | 두 아들을 잃은 엄마는 왜 울부짖지 않았을까",
+      "description": "두 아들을 잃은 작가의 퓰리처상 수상작 『자연의 것들은 그저 자란다』를 두고 엇갈린 독자 반응과, 이 책을 읽고 가족을 새롭게 바라보게 된 어머님의 사연을 나누는 영상입니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/FwIrafbpajE/hqdefault.jpg",
+      "uploadDate": "2026-11-21T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/FwIrafbpajE",
+      "url": "https://www.youtube.com/watch?v=FwIrafbpajE",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=Yr2UoRxTdgI",
+      "name": "[멤버십강좌] 사례별 솔루션 | 자퇴 | 1강 | 불안과 두려움",
+      "description": "멤버십 강좌 '사례별 솔루션' 자퇴 편의 첫 강의(전체 공개)로, 자퇴를 둘러싼 부모의 불안과 두려움을 다룹니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Yr2UoRxTdgI/hqdefault.jpg",
+      "uploadDate": "2026-11-15T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/Yr2UoRxTdgI",
+      "url": "https://www.youtube.com/watch?v=Yr2UoRxTdgI",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=FEQ7gvbSVU0",
+      "name": "상담을 몇 번 해야 나아질까요? | 두 번만에 아이의 변화를 경험한 사례",
+      "description": "딸의 폭언과 등교 거부로 힘들던 어머님이 상담 두 번 만에 아이의 변화를 경험한 사례로, 방어하지 않고 받아들이는 엄마의 태도가 왜 변화의 속도를 바꾸는지 이야기합니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/FEQ7gvbSVU0/hqdefault.jpg",
+      "uploadDate": "2026-11-04T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/FEQ7gvbSVU0",
+      "url": "https://www.youtube.com/watch?v=FEQ7gvbSVU0",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=TZqRcCdFCSs",
+      "name": "김경은(마음숲 전문가과정) | 그토록 듣기 싫었던 말 | 트라우마를 풀었더니 아이가 말했다 \"세상이 내 편 같아요\"",
+      "description": "마음숲 전문가과정 김경은 선생님이 그토록 듣기 싫었던 말과 트라우마를 풀어낸 뒤, 아이에게서 \"세상이 내 편 같아요\"라는 말을 듣게 된 이야기를 나누는 영상입니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/TZqRcCdFCSs/hqdefault.jpg",
+      "uploadDate": "2026-11-04T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/TZqRcCdFCSs",
+      "url": "https://www.youtube.com/watch?v=TZqRcCdFCSs",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=hogkh7gh1Pk",
+      "name": "학벌의 사다리가 무너지는 시대 | 아이에게 무엇을 남겨줄 수 있을까",
+      "description": "학벌이 더 이상 성공의 사다리가 되어 주지 못하는 시대에, 부모가 아이에게 무엇을 남겨줄 수 있을지 함께 생각해 보는 영상입니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/hogkh7gh1Pk/hqdefault.jpg",
+      "uploadDate": "2026-11-01T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/hogkh7gh1Pk",
+      "url": "https://www.youtube.com/watch?v=hogkh7gh1Pk",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=kxBbre_dNkE",
+      "name": "\"당신 딸은 최악입니다\" | 168만원이면 바꿔 드립니다 | 불안을 파는 사교육 업체",
+      "description": "자녀를 '최악'이라 단정하며 고액 프로그램을 권하는 사교육 업체 사례를 통해, 부모의 불안을 파고드는 마케팅을 짚어보는 영상입니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/kxBbre_dNkE/hqdefault.jpg",
+      "uploadDate": "2026-10-25T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/kxBbre_dNkE",
+      "url": "https://www.youtube.com/watch?v=kxBbre_dNkE",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=qlYqKYwFuX4",
+      "name": "은둔, 고립 청소년 토론회를 다녀왔습니다",
+      "description": "은둔·고립 청소년 문제를 다룬 토론회에 다녀와 현장에서 보고 느낀 점을 나누는 영상입니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/qlYqKYwFuX4/hqdefault.jpg",
+      "uploadDate": "2026-10-13T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/qlYqKYwFuX4",
+      "url": "https://www.youtube.com/watch?v=qlYqKYwFuX4",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "item": {
+      "@type": "VideoObject",
+      "@id": "https://www.youtube.com/watch?v=wfMwdZ1JKQw",
+      "name": "스터디카페로 퇴근하는 엄마 | 엄마의 변화가 가져온 온 가족의 기적",
+      "description": "스터디카페로 퇴근하는 엄마의 이야기를 통해, 엄마 한 사람의 변화가 온 가족에게 어떤 변화를 가져오는지 보여주는 영상입니다.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/wfMwdZ1JKQw/hqdefault.jpg",
+      "uploadDate": "2026-10-05T00:00:00+09:00",
+      "embedUrl": "https://www.youtube.com/embed/wfMwdZ1JKQw",
+      "url": "https://www.youtube.com/watch?v=wfMwdZ1JKQw",
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://maumsoop.com/#org"
+      }
+     }
+    }
+   ]
   }
  ]
 }
@@ -940,7 +1152,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <div class="wrap">
         <p class="hero-eyebrow">부모가 편안해지면, 아이는 살아납니다</p>
         <h1>어떤 고민으로 오셨어요?</h1>
-        <p>김지연 박사와 마음숲 코치들이 만든 영상 <b id="totalCount">614</b>개에서 우리 집 이야기를 찾아보세요.</p>
+        <p>김지연 박사와 마음숲 코치들이 만든 영상 <b id="totalCount">629</b>개에서 우리 집 이야기를 찾아보세요.</p>
         <!-- 찾기 상자 (v2.11.0): 검색·주제를 한 묶음으로 (v2.12.1: 마음숲 토크 줄은 뺌) -->
         <div class="find-card">
           <div class="search" id="searchBox">
@@ -980,12 +1192,29 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
           <div>
             <h2 class="sec-title" id="libTitle" style="margin-bottom:0">전체 영상</h2>
           </div>
-          <span class="lib-count" id="libCount"><b>410</b>개</span>
+          <span class="lib-count" id="libCount"><b>460</b>개</span>
         </div>
         <button class="narrow-btn" id="narrowBtn" aria-expanded="false"><span>키워드로 더 좁혀 찾기</span><i data-i="chevron-down" class="sm"></i></button>
         <div class="kw-wrap" id="kwWrap"></div>
         <div class="active-bar" id="activeBar"></div>
         <div class="vlist" id="vlist"></div>
+        <noscript>
+          <h3>최근 영상</h3>
+          <ul>
+          <li><a href="https://www.youtube.com/watch?v=VxQj5GHx8Kc">부모상담 전 무엇을 준비해야 할까?｜변화가 빨랐던 세 엄마의 공통점</a> — 단 세 번의 상담으로 아이의 어려움이 풀린 세 어머님의 공통점을 통해, 상담 전에 부모가 스스로 마음을 공부하고 내 상처와 아이 문제의 연결고리를 찾는 일이 왜 중요한지 이야기하는 영상입니다.</li>
+          <li><a href="https://www.youtube.com/watch?v=eMUJHlb-4lQ">왜 긁혔을까?</a> — 아이의 말 한마디나 칭찬에도 마음이 상할 때, 상대를 탓하기보다 그 말이 왜 내게 상처로 들렸는지 내 안의 해석을 살펴보는 법을 다루는 영상입니다.</li>
+          <li><a href="https://www.youtube.com/watch?v=FN9PJRYvNsA">가족세우기 인형기법 | 내 손안의 작은 나 | 인형과 대화하기</a> — 나와 대화하는 일이 막막하게 느껴질 때, 가족세우기 인형을 나로 세워 두고 마음속 감정을 바깥에 꺼내 마주하는 방법을 소개하는 영상입니다.</li>
+          <li><a href="https://www.youtube.com/watch?v=FwIrafbpajE">책 이야기 | 자연의 것들은 그저 자란다 | 두 아들을 잃은 엄마는 왜 울부짖지 않았을까</a> — 두 아들을 잃은 작가의 퓰리처상 수상작 『자연의 것들은 그저 자란다』를 두고 엇갈린 독자 반응과, 이 책을 읽고 가족을 새롭게 바라보게 된 어머님의 사연을 나누는 영상입니다.</li>
+          <li><a href="https://www.youtube.com/watch?v=Yr2UoRxTdgI">[멤버십강좌] 사례별 솔루션 | 자퇴 | 1강 | 불안과 두려움</a> — 멤버십 강좌 '사례별 솔루션' 자퇴 편의 첫 강의(전체 공개)로, 자퇴를 둘러싼 부모의 불안과 두려움을 다룹니다.</li>
+          <li><a href="https://www.youtube.com/watch?v=FEQ7gvbSVU0">상담을 몇 번 해야 나아질까요? | 두 번만에 아이의 변화를 경험한 사례</a> — 딸의 폭언과 등교 거부로 힘들던 어머님이 상담 두 번 만에 아이의 변화를 경험한 사례로, 방어하지 않고 받아들이는 엄마의 태도가 왜 변화의 속도를 바꾸는지 이야기합니다.</li>
+          <li><a href="https://www.youtube.com/watch?v=TZqRcCdFCSs">김경은(마음숲 전문가과정) | 그토록 듣기 싫었던 말 | 트라우마를 풀었더니 아이가 말했다 "세상이 내 편 같아요"</a> — 마음숲 전문가과정 김경은 선생님이 그토록 듣기 싫었던 말과 트라우마를 풀어낸 뒤, 아이에게서 "세상이 내 편 같아요"라는 말을 듣게 된 이야기를 나누는 영상입니다.</li>
+          <li><a href="https://www.youtube.com/watch?v=hogkh7gh1Pk">학벌의 사다리가 무너지는 시대 | 아이에게 무엇을 남겨줄 수 있을까</a> — 학벌이 더 이상 성공의 사다리가 되어 주지 못하는 시대에, 부모가 아이에게 무엇을 남겨줄 수 있을지 함께 생각해 보는 영상입니다.</li>
+          <li><a href="https://www.youtube.com/watch?v=kxBbre_dNkE">"당신 딸은 최악입니다" | 168만원이면 바꿔 드립니다 | 불안을 파는 사교육 업체</a> — 자녀를 '최악'이라 단정하며 고액 프로그램을 권하는 사교육 업체 사례를 통해, 부모의 불안을 파고드는 마케팅을 짚어보는 영상입니다.</li>
+          <li><a href="https://www.youtube.com/watch?v=qlYqKYwFuX4">은둔, 고립 청소년 토론회를 다녀왔습니다</a> — 은둔·고립 청소년 문제를 다룬 토론회에 다녀와 현장에서 보고 느낀 점을 나누는 영상입니다.</li>
+          <li><a href="https://www.youtube.com/watch?v=wfMwdZ1JKQw">스터디카페로 퇴근하는 엄마 | 엄마의 변화가 가져온 온 가족의 기적</a> — 스터디카페로 퇴근하는 엄마의 이야기를 통해, 엄마 한 사람의 변화가 온 가족에게 어떤 변화를 가져오는지 보여주는 영상입니다.</li>
+          </ul>
+          <p>전체 영상은 유튜브 채널 <a href="https://www.youtube.com/@maumsoop">마음숲심리코칭</a>과 <a href="https://library.maumsoop.com/">마음숲 라이브러리</a>에서 볼 수 있어요.</p>
+        </noscript>
         <button class="btn grey block more-btn press" id="moreBtn">영상 더 보기</button>
       </div>
     </section>
@@ -1165,7 +1394,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <p class="ft-corp">마음온</p>
       <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업장 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.16.0 · 2026.12.09</p>
+      <p class="ft-ver">v2.17.0 · 2026.12.10</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
@@ -1228,8 +1457,8 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
     const NOTICE_PAGE = 2, NOTICE_MAX = 5;
     const NBAR_MAX = 3;      // 맨 위 '진행 중' 띠에 바로 보이는 공지 수 (넘으면 '더 보기')
     let NOTICES = [], ACTIVE = [], noticeShown = NOTICE_PAGE;
-    // 첫 화면 영상 수 = 유튜브 채널 전체 영상(공개 461 + 멤버십 153). 2026-11-29 채널에서 센 숫자. 영상이 늘면 여기만 고치면 됨
-    const CHANNEL_VIDEOS = 614;
+    // 첫 화면 영상 수 = 유튜브 채널 전체 영상(멤버십 포함). 2026-12-10 채널 표시 629개 (11-29엔 공개 461 + 멤버십 153 = 614). 영상이 늘면 여기만 고치면 됨
+    const CHANNEL_VIDEOS = 629;
     const PAGE = 3;   // 전체 영상: 처음 3개 (v2.9.0, 예전 5개), '영상 더 보기'는 10개씩
     const isCoach = /[?&]coach\b/.test(location.search) || location.hash === "#coach";
     if (isCoach) document.body.classList.add("coach");
