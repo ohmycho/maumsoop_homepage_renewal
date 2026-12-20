@@ -1,4 +1,5 @@
-// 마음숲 코치 강의 목록 · v1.1 (2026-12-20) — 강의 안내(미리보기) 영상 표시를 '소개' → '미리보기'
+// 마음숲 코치 강의 목록 · v1.2 (2026-12-20) — 영상마다 회원 전용(멤버십) 여부(members)·길이를 재생목록에서 읽음. 회원 전용이면 화면에서 🔒 + 유튜브로 이동
+// v1.1 강의 안내(미리보기) 영상 표시를 '소개' → '미리보기'
 // 유튜브 재생목록 페이지를 읽어 영상(일부공개 포함) 목록을 돌려줌 → 홈페이지·라이브러리가 함께 씀
 // 새 강의(재생목록)가 생기면 아래 COURSES에 한 줄 추가. 기존 강의에 영상을 넣는 건 유튜브 재생목록에 넣기만 하면 반영됨.
 // 유튜브를 못 읽을 때는 SNAPSHOT(마지막으로 확인한 목록)을 돌려줌.
@@ -35,12 +36,14 @@ function walk(o, out) {
   const r = o.playlistVideoRenderer;
   if (r && r.videoId) {
     const t = r.title && (r.title.runs ? r.title.runs.map(x => x.text).join('') : r.title.simpleText);
-    out.push({ id: r.videoId, title: t || '', len: (r.lengthText && r.lengthText.simpleText) || '' });
+    out.push({ id: r.videoId, title: t || '', len: (r.lengthText && r.lengthText.simpleText) || '', members: /MEMBERS_ONLY/.test(JSON.stringify(r.badges || '')) });
   }
   const l = o.lockupViewModel;
   if (l && l.contentId && l.contentType && /VIDEO/.test(l.contentType)) {
     const t = l.metadata && l.metadata.lockupMetadataViewModel && l.metadata.lockupMetadataViewModel.title && l.metadata.lockupMetadataViewModel.title.content;
-    out.push({ id: l.contentId, title: t || '', len: '' });
+    const js = JSON.stringify(l);
+    const len = (js.match(/"text":"(\d{1,2}:\d{2}(?::\d{2})?)"/) || [])[1] || '';
+    out.push({ id: l.contentId, title: t || '', len, members: /MEMBERS_ONLY/.test(js) });
   }
   for (const k in o) if (k !== 'playlistVideoRenderer' && k !== 'lockupViewModel') walk(o[k], out);
 }
@@ -68,11 +71,12 @@ function shape(v, course) {
   let t = v.title.replace(/^\s*\[[^\]]*\]\s*/, '').replace(/[▶️►]\s*/g, '').trim();
   const parts = t.split('|').map(s => s.trim()).filter(Boolean);
   let head = parts[0] || '', name = parts[1] || '';
-  const num = (head.match(/(\d+)\s*강/) || [])[1];
+  let num = (head.match(/(\d+)\s*강/) || [])[1];
+  if (!num) { const k = parts.findIndex(x => /^\d+\s*강$/.test(x)); if (k >= 0) { num = parts[k].match(/\d+/)[0]; head = parts[k]; name = parts[k + 1] || parts[0]; } }
   let label = num ? `${num}강` : (/안내|소개|미리보기/.test(t) ? '미리보기' : '');
   if (!num && label === '미리보기') name = name || '강의 안내';
   if (!name) name = head.replace(course.title, '').trim() || head;
-  return { id: v.id, label, name, len: v.len, full: v.title };
+  return { id: v.id, label, name, len: v.len, members: !!v.members, full: v.title };
 }
 
 async function build() {
@@ -88,7 +92,7 @@ async function build() {
     list.push({
       id: c.id, title: c.title, coach: c.coach, field: c.field, with: c.with, photo: c.photo,
       summary: c.summary, status: c.status, playlist: `https://www.youtube.com/playlist?list=${c.playlist}`,
-      cover, lessons: items.filter(i => /^\d+강$/.test(i.label)).length, items, live
+      cover, lessons: items.filter(i => /^\d+강$/.test(i.label)).length, members: items.some(i => i.members), items, live
     });
   }
   return { ok: true, at: new Date().toISOString(), courses: list };

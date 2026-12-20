@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.18.3 (2026-12-20) — 코치 강의 수 표현 '편' → '개' (강의 3개 · 미리보기 1개)
+  버전: v2.18.4 (2026-12-20) — 코치 강의: 영상이 회원 전용(멤버십)이면 자동으로 🔒 + 누르면 유튜브로(사이트 안에선 재생 안 됨), 카드 배지 '멤버십', 첫 버튼 '멤버십 가입하기'. 미리보기는 그대로 재생
+  v2.18.3 (2026-12-20) — 코치 강의 수 표현 '편' → '개' (강의 3개 · 미리보기 1개)
   v2.18.2 (2026-12-20) — 코치 강의 카드를 작게(264px, 썸네일 작은 크기) 옆으로 넘기게, 넓은 화면은 한 줄 3장. 카드를 누르면 아래 창에 소개·강의 목록·버튼. 열 때마다 순서 섞기(선생님 자리 경쟁 없게). 코치 소개의 '강의 보기'도 아래 창으로
   v2.18.1 (2026-12-20) — 코치 강의: 강의 안내 영상 표시 '소개' → '미리보기', 안내 줄 '1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)'
   v2.18.0 (2026-12-20) — '마음숲 코치 강의' 섹션(코치 소개 바로 위): 전문가 선생님 강의를 재생목록 단위로 카드 하나씩. 목록은 엣지 함수 /api/coach-courses가 유튜브 재생목록 페이지를 읽어 줌(일부공개 포함, 못 읽으면 저장본). 지금은 미리 공개(재생), 1월 플러스 전환 시 status 'plus'로 바꾸면 자물쇠·유튜브 이동. 대표 이미지는 코치 얼굴이 나오는 1강 썸네일. 코치 카드에 '강의 보기' 연결. 첫: 김보윤 코치 '나무인형 치유기법'
@@ -76,7 +77,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.18.3">
+  <meta name="version" content="v2.18.4">
   <title>마음숲심리코칭 | 분당심리상담·분당상담센터 · 개인·부부·청소년 상담 · 김지연 박사</title>
   <meta name="keywords" content="분당심리상담, 분당 심리상담, 분당상담센터, 분당 상담센터, 분당 개인심리상담, 분당 개인상담, 우울증, 우울증 상담, 분당부부상담, 분당 부부상담, 분당청소년상담, 분당 청소년상담, 분당 심리코칭, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -1482,7 +1483,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <p class="ft-corp">마음온</p>
       <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업자등록 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호 (상담 장소는 분당 정자동 센터)<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.18.3 · 2026.12.20</p>
+      <p class="ft-ver">v2.18.4 · 2026.12.20</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
@@ -1918,17 +1919,17 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       if (!CC.length || CC.map(c => c.id).sort().join() !== list.map(c => c.id).sort().join()) {
         CC = list.slice(); for (let i = CC.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [CC[i], CC[j]] = [CC[j], CC[i]]; }
       } else CC = CC.map(c => list.find(x => x.id === c.id));
-      const anyPlus = CC.some(c => c.status === "plus");
-      $("ccSub").textContent = anyPlus ? "마음숲플러스 회원이 볼 수 있는 코치 강의예요" : "1월 마음숲플러스 시작 전까지 누구나 볼 수 있어요";
+      const anyPlus = CC.some(c => c.status === "plus"), anyMem = CC.some(c => c.members);
+      $("ccSub").textContent = anyPlus ? "마음숲플러스 회원이 볼 수 있는 코치 강의예요" : anyMem ? "미리보기는 누구나, 강의는 멤버십 회원이 유튜브에서 볼 수 있어요" : "1월 마음숲플러스 시작 전까지 누구나 볼 수 있어요";
       $("ccList").innerHTML = CC.map((c, k) => {
-        const plus = c.status === "plus";
+        const plus = c.status === "plus", mem = plus || c.members;
         const pre = c.items.filter(i => i.label === "미리보기").length;
         return `<button class="cc-card press" data-cc="${k}" id="cc-${esc(c.id)}" aria-label="${esc(c.coach + " " + c.title + " 강의 목록 보기")}">
-          <span class="cc-cover"><img src="https://i.ytimg.com/vi/${c.cover}/mqdefault.jpg" alt="" loading="lazy"><span class="cc-badge${plus ? " plus" : ""}">${plus ? "마음숲플러스" : "미리 공개"}</span></span>
+          <span class="cc-cover"><img src="https://i.ytimg.com/vi/${c.cover}/mqdefault.jpg" alt="" loading="lazy"><span class="cc-badge${mem ? " plus" : ""}">${plus ? "마음숲플러스" : mem ? "멤버십" : "미리 공개"}</span></span>
           <span class="cc-cbody">
             <span class="cc-coach">${c.photo ? `<img src="${esc(c.photo)}" alt="" loading="lazy">` : ""}<b>${esc(c.coach)}${c.field ? ` · ${esc(c.field)}` : ""}</b></span>
             <h3>${esc(c.title)}</h3>
-            <span class="cc-meta">${icon(plus ? "lock" : "play")}강의 ${c.lessons}개${pre ? ` · 미리보기 ${pre}개` : ""}</span>
+            <span class="cc-meta">${icon(mem ? "lock" : "play")}강의 ${c.lessons}개${pre ? ` · 미리보기 ${pre}개` : ""}</span>
           </span>
         </button>`;
       }).join("");
@@ -1941,9 +1942,10 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
     function openCC(c) {
       if (!c) return;
       const plus = c.status === "plus";
-      const first = (c.items.find(i => i.label === "1강") || c.items[0]).id;
+      const firstI = c.items.find(i => i.label === "1강") || c.items[0], first = firstI.id;
+      const lockOf = i => i.members || (plus && i.label !== "미리보기");
       const ep = i => {
-        const locked = plus && i.label !== "미리보기";
+        const locked = lockOf(i);
         const inner = `<img src="https://i.ytimg.com/vi/${i.id}/mqdefault.jpg" alt="" loading="lazy"><span class="t">${i.label ? `<small>${esc(i.label)}</small>` : ""}<b>${esc(i.name)}</b>${i.len ? `<span>${esc(i.len)}</span>` : ""}</span>${icon(locked ? "lock" : "play")}`;
         return locked
           ? `<li><a class="cc-ep press" href="https://www.youtube.com/watch?v=${i.id}" target="_blank" rel="noopener">${inner}</a></li>`
@@ -1953,10 +1955,10 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
         <div class="cc-shead">${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.coach)} 사진">` : ""}<div><b>${esc(c.coach)}${c.field ? ` · ${esc(c.field)}` : ""}</b>${c.with ? `<span>함께: ${esc(c.with)}</span>` : ""}</div></div>
         <h3 id="ccSheetTitle">${esc(c.title)}</h3>
         ${c.summary ? `<p class="sum">${esc(c.summary)}</p>` : ""}
-        <p class="cc-note">${plus ? `강의 ${c.lessons}개 · 마음숲플러스 전용` : "1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)"}</p>
+        <p class="cc-note">${plus ? `강의 ${c.lessons}개 · 마음숲플러스 전용` : c.members ? "🔒 표시 강의는 멤버십 회원이 유튜브에서 볼 수 있어요 (미리보기는 누구나)" : "1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)"}</p>
         <ul class="cc-eps">${c.items.map(ep).join("")}</ul>
         <div class="cc-acts">
-          ${plus ? `<a class="btn primary sm press" href="${JOIN_URL}" target="_blank" rel="noopener">마음숲플러스 가입하기</a>` : `<button class="btn primary sm press" data-play="${first}" data-title="${esc(c.title)}">${icon("play", "sm")}1강부터 보기</button>`}
+          ${lockOf(firstI) ? `<a class="btn primary sm press" href="${JOIN_URL}" target="_blank" rel="noopener">${plus ? "마음숲플러스" : "멤버십"} 가입하기</a>` : `<button class="btn primary sm press" data-play="${first}" data-title="${esc(c.title)}">${icon("play", "sm")}1강부터 보기</button>`}
           <a class="btn soft sm press" href="${esc(c.playlist)}" target="_blank" rel="noopener">유튜브에서 보기</a>
         </div>`;
       $("ccSheet").classList.add("open");
