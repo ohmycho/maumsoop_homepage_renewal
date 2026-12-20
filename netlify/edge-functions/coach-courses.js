@@ -1,4 +1,4 @@
-// 마음숲 코치 강의 목록 · v1.0 (2026-12-20)
+// 마음숲 코치 강의 목록 · v1.1 (2026-12-20) — 강의 안내(미리보기) 영상 표시를 '소개' → '미리보기'
 // 유튜브 재생목록 페이지를 읽어 영상(일부공개 포함) 목록을 돌려줌 → 홈페이지·라이브러리가 함께 씀
 // 새 강의(재생목록)가 생기면 아래 COURSES에 한 줄 추가. 기존 강의에 영상을 넣는 건 유튜브 재생목록에 넣기만 하면 반영됨.
 // 유튜브를 못 읽을 때는 SNAPSHOT(마지막으로 확인한 목록)을 돌려줌.
@@ -69,8 +69,8 @@ function shape(v, course) {
   const parts = t.split('|').map(s => s.trim()).filter(Boolean);
   let head = parts[0] || '', name = parts[1] || '';
   const num = (head.match(/(\d+)\s*강/) || [])[1];
-  let label = num ? `${num}강` : (/안내|소개|미리보기/.test(t) ? '소개' : '');
-  if (!num && label === '소개') name = name || '강의 안내';
+  let label = num ? `${num}강` : (/안내|소개|미리보기/.test(t) ? '미리보기' : '');
+  if (!num && label === '미리보기') name = name || '강의 안내';
   if (!name) name = head.replace(course.title, '').trim() || head;
   return { id: v.id, label, name, len: v.len, full: v.title };
 }
