@@ -6,4 +6,4 @@ https://www.maumbichin.com/*  https://maumsoop.com/  301!
 /privacy  /privacy.html  200
 
 # 서버 코드 폴더는 주소로 열어도 없음(404) · v2.18.0 (2026-12-20)
-/netlify/*  /404  404
+/netlify/*  /404  404!
