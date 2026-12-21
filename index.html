@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.18.4 (2026-12-20) — 코치 강의: 영상이 회원 전용(멤버십)이면 자동으로 🔒 + 누르면 유튜브로(사이트 안에선 재생 안 됨), 카드 배지 '멤버십', 첫 버튼 '멤버십 가입하기'. 미리보기는 그대로 재생
+  버전: v2.18.5 (2026-12-21) — 코치 소개 카드: 따로 있던 '강의 보기' 줄을 없애고 분야 이름(예: 마음인형 코칭) 자체를 링크로(누르면 강의 창).
+  v2.18.4 (2026-12-20) — 코치 강의: 영상이 회원 전용(멤버십)이면 자동으로 🔒 + 누르면 유튜브로(사이트 안에선 재생 안 됨), 카드 배지 '멤버십', 첫 버튼 '멤버십 가입하기'. 미리보기는 그대로 재생
   v2.18.3 (2026-12-20) — 코치 강의 수 표현 '편' → '개' (강의 3개 · 미리보기 1개)
   v2.18.2 (2026-12-20) — 코치 강의 카드를 작게(264px, 썸네일 작은 크기) 옆으로 넘기게, 넓은 화면은 한 줄 3장. 카드를 누르면 아래 창에 소개·강의 목록·버튼. 열 때마다 순서 섞기(선생님 자리 경쟁 없게). 코치 소개의 '강의 보기'도 아래 창으로
   v2.18.1 (2026-12-20) — 코치 강의: 강의 안내 영상 표시 '소개' → '미리보기', 안내 줄 '1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)'
@@ -77,7 +78,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.18.4">
+  <meta name="version" content="v2.18.5">
   <title>마음숲심리코칭 | 분당심리상담·분당상담센터 · 개인·부부·청소년 상담 · 김지연 박사</title>
   <meta name="keywords" content="분당심리상담, 분당 심리상담, 분당상담센터, 분당 상담센터, 분당 개인심리상담, 분당 개인상담, 우울증, 우울증 상담, 분당부부상담, 분당 부부상담, 분당청소년상담, 분당 청소년상담, 분당 심리코칭, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -1483,7 +1484,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <p class="ft-corp">마음온</p>
       <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업자등록 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호 (상담 장소는 분당 정자동 센터)<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.18.4 · 2026.12.20</p>
+      <p class="ft-ver">v2.18.5 · 2026.12.21</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
@@ -1936,7 +1937,8 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       $("ccNote") && ($("ccNote").textContent = anyPlus ? "" : "1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)");
       list.forEach(c => {
         const card = [...document.querySelectorAll(".coach-card")].find(x => (x.querySelector("strong") || {}).textContent === c.coach);
-        if (card && !card.querySelector(".cc-link")) card.insertAdjacentHTML("beforeend", `<a class="coach-link cc-link" href="#coachCourses" data-ccid="${esc(c.id)}" style="display:block;margin-top:4px;font-size:13px">강의 보기</a>`);
+        const fld = card && card.querySelector("strong + span");
+        if (fld && !fld.querySelector(".cc-link")) fld.innerHTML = `<a class="coach-link cc-link" href="#coachCourses" data-ccid="${esc(c.id)}" aria-label="${esc(c.coach + " " + (c.field || c.title) + " 강의 보기")}" style="display:inline-block;padding:2px 0">${fld.innerHTML}</a>`;
       });
     }
     function openCC(c) {
