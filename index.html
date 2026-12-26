@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.18.6 (2026-12-23) — 코치 소개에 김남주 코치(마인드 가드너, coach-13.jpg) 추가. 구조화 데이터 Person·자주 묻는 질문 마인드 가드너 명단·llms.txt에도
+  버전: v2.18.7 (2026-12-26) — 마음숲 코치 강의에 '마음숲 북코칭'(김유정 코치, 재생목록 PLRYiaF256mo8, 대표 이미지 '아이의 입시 앞에서' 썸네일) 추가 — edge coach-courses v1.3. 코치 카드 '북코칭'이 강의 창 링크로(자동). 구조화 데이터 Course·llms.txt
+  v2.18.6 (2026-12-23) — 코치 소개에 김남주 코치(마인드 가드너, coach-13.jpg) 추가. 구조화 데이터 Person·자주 묻는 질문 마인드 가드너 명단·llms.txt에도
   v2.18.5 (2026-12-21) — 코치 소개 카드: 따로 있던 '강의 보기' 줄을 없애고 분야 이름(예: 마음인형 코칭) 자체를 링크로(누르면 강의 창).
   v2.18.4 (2026-12-20) — 코치 강의: 영상이 회원 전용(멤버십)이면 자동으로 🔒 + 누르면 유튜브로(사이트 안에선 재생 안 됨), 카드 배지 '멤버십', 첫 버튼 '멤버십 가입하기'. 미리보기는 그대로 재생
   v2.18.3 (2026-12-20) — 코치 강의 수 표현 '편' → '개' (강의 3개 · 미리보기 1개)
@@ -79,7 +80,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.18.6">
+  <meta name="version" content="v2.18.7">
   <title>마음숲심리코칭 | 분당심리상담·분당상담센터 · 개인·부부·청소년 상담 · 김지연 박사</title>
   <meta name="keywords" content="분당심리상담, 분당 심리상담, 분당상담센터, 분당 상담센터, 분당 개인심리상담, 분당 개인상담, 우울증, 우울증 상담, 분당부부상담, 분당 부부상담, 분당청소년상담, 분당 청소년상담, 분당 심리코칭, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -133,7 +134,7 @@
     "@id": "https://maumsoop.com/#org"
    },
    "primaryImageOfPage": "https://maumsoop.com/center.jpg",
-   "dateModified": "2026-12-23",
+   "dateModified": "2026-12-26",
    "mainEntity": {
     "@id": "https://maumsoop.com/#videos"
    }
@@ -782,6 +783,32 @@
     "location": {
      "@type": "VirtualLocation",
      "url": "https://www.youtube.com/playlist?list=PLIFgoIcjiJDo"
+    }
+   }
+  },
+  {
+   "@type": "Course",
+   "@id": "https://maumsoop.com/#course-book-coaching",
+   "name": "마음숲 북코칭",
+   "description": "김유정 코치(북코칭)가 마음을 움직인 책을 함께 읽으며, 흔들리는 부모의 마음을 스스로 일으켜 세우는 힘을 기르는 강의.",
+   "inLanguage": "ko",
+   "provider": {
+    "@id": "https://maumsoop.com/#org"
+   },
+   "instructor": [
+    {
+     "@type": "Person",
+     "name": "김유정",
+     "jobTitle": "코치 · 북코칭"
+    }
+   ],
+   "url": "https://maumsoop.com/#cc-book-coaching",
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "location": {
+     "@type": "VirtualLocation",
+     "url": "https://www.youtube.com/playlist?list=PLRYiaF256mo8"
     }
    }
   }
@@ -1494,7 +1521,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <p class="ft-corp">마음온</p>
       <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업자등록 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호 (상담 장소는 분당 정자동 센터)<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.18.6 · 2026.12.23</p>
+      <p class="ft-ver">v2.18.7 · 2026.12.26</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>

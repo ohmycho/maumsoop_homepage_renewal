@@ -1,4 +1,5 @@
-// 마음숲 코치 강의 목록 · v1.2 (2026-12-20) — 영상마다 회원 전용(멤버십) 여부(members)·길이를 재생목록에서 읽음. 회원 전용이면 화면에서 🔒 + 유튜브로 이동
+// 마음숲 코치 강의 목록 · v1.3 (2026-12-26) — 북코칭(김유정 코치) 추가. 'N강'이 없는 제목도 읽음(맛보기 쇼츠=미리보기, 나머지=강의), 해시태그·코치 이름 칸은 소제목에서 뺌, 강의 수 = 미리보기 아닌 영상 수, coverPick은 제목 글자로도 찾음
+// v1.2 (2026-12-20) — 영상마다 회원 전용(멤버십) 여부(members)·길이를 재생목록에서 읽음. 회원 전용이면 화면에서 🔒 + 유튜브로 이동
 // v1.1 강의 안내(미리보기) 영상 표시를 '소개' → '미리보기'
 // 유튜브 재생목록 페이지를 읽어 영상(일부공개 포함) 목록을 돌려줌 → 홈페이지·라이브러리가 함께 씀
 // 새 강의(재생목록)가 생기면 아래 COURSES에 한 줄 추가. 기존 강의에 영상을 넣는 건 유튜브 재생목록에 넣기만 하면 반영됨.
@@ -16,6 +17,17 @@ const COURSES = [
     summary: '직접 칠한 나무 인형으로 나와 가족을 세워 보며, 말로는 닿지 않던 마음을 눈으로 보고 느껴 보는 강의예요.',
     status: 'preview',          // preview = 1월까지 미리 공개 · plus = 마음숲플러스 전용
     coverPick: '1강'             // 대표 이미지: 제목에 이 말이 들어간 영상의 썸네일 (코치 얼굴이 보이게)
+  },
+  {
+    id: 'book-coaching',
+    playlist: 'PLRYiaF256mo8',
+    title: '마음숲 북코칭',
+    coach: '김유정 코치',
+    field: '북코칭',
+    photo: '/coach-8.jpg',
+    summary: '마음을 움직인 책 한 권을 함께 읽으며, 흔들리는 엄마의 마음을 스스로 일으켜 세우는 힘을 기르는 강의예요.',
+    status: 'preview',
+    coverPick: '입시'            // '아이의 입시 앞에서…' 썸네일 (대표님 선택 12-26)
   }
 ];
 
@@ -25,6 +37,12 @@ const SNAPSHOT = {
     { id: 'I8QgJ_aLgtM', title: '[마음숲멤버십] 나무인형 치유기법 1강 | 내 안의 가족 | 김보윤 코치', len: '11:01' },
     { id: 'o0_x6I3vWqo', title: '[마음숲멤버십] 나무인형 치유기법 2강 | 나를 만나다 | 김지연 박사, 김보윤 코치 | 📋 워크시트 다운로드 가능', len: '10:44' },
     { id: 'VhAkBQHlUiw', title: '[마음숲멤버십] 나무인형 치유기법 3강 | 우리 사이, 마음의 거리 | 김지연 박사, 김보윤 코치 | 📋워크시트 다운로드 가능', len: '20:54' }
+  ],
+  'book-coaching': [
+    { id: 'iGQx0HH7eEY', title: '[마음숲멤버십] 맛보기 | 알을 깨는 데도 온기가 필요해요 | 김유정 코치 #Shorts #긍정의한줄', len: '0:42' },
+    { id: 'SlXllhzvAoA', title: '[마음숲멤버십] 맛보기 | 불안과 친구가 되는 법 | 김유정 코치 #Shorts #분리불안훈련 #멘탈트레이닝', len: '0:54' },
+    { id: 'mvHT6iDtU0E', title: '[마음숲멤버십] 스스로 알을 깨는 데도 온기가 필요하다 | 코치 소개 | 김유정 코치', len: '8:34', members: true },
+    { id: 'wFPjQSzFBhw', title: '[마음숲멤버십] 아이의 입시 앞에서 나는 다시 고3이 되었다 | 김유정 코치 #마음숲북코칭 #SelfHelp #셀프헬프 #가브리엘번스타인', len: '10:00', members: true }
   ]
 };
 
@@ -68,14 +86,25 @@ async function readPlaylist(pl) {
 
 // "[마음숲멤버십] 나무인형 치유기법 2강 | 나를 만나다 | 김지연 박사, 김보윤 코치 | 📋 …" → { label: '2강', name: '나를 만나다' }
 function shape(v, course) {
+  const clean = x => x.replace(/#\S+/g, '').replace(/📋\s*/g, '').trim();
   let t = v.title.replace(/^\s*\[[^\]]*\]\s*/, '').replace(/[▶️►]\s*/g, '').trim();
-  const parts = t.split('|').map(s => s.trim()).filter(Boolean);
+  const parts = t.split('|').map(clean).filter(Boolean);
   let head = parts[0] || '', name = parts[1] || '';
   let num = (head.match(/(\d+)\s*강/) || [])[1];
   if (!num) { const k = parts.findIndex(x => /^\d+\s*강$/.test(x)); if (k >= 0) { num = parts[k].match(/\d+/)[0]; head = parts[k]; name = parts[k + 1] || parts[0]; } }
-  let label = num ? `${num}강` : (/안내|소개|미리보기/.test(t) ? '미리보기' : '');
-  if (!num && label === '미리보기') name = name || '강의 안내';
-  if (!name) name = head.replace(course.title, '').trim() || head;
+  let label;
+  if (num) {
+    label = `${num}강`;
+    if (!name) name = head.replace(course.title, '').trim() || head;
+  } else {
+    // v1.3 'N강'이 없는 제목: 강의명·코치·함께하는 분·안내 말은 빼고 남은 첫 칸이 소제목
+    const tag = /^(맛보기|미리보기|강의 안내|안내|코치 소개|소개)$/;
+    const who = [course.coach, course.with, course.coach && course.coach.replace(/\s*코치$/, '')].filter(Boolean);
+    const rest = parts.filter(x => !tag.test(x) && x !== course.title && !who.some(w => x.includes(w)));
+    const pre = !v.members && /안내|소개|미리보기|맛보기/.test(t);
+    label = pre ? '미리보기' : (/코치 소개/.test(t) ? '코치 소개' : '');
+    name = rest[0] || (pre ? '강의 안내' : head);
+  }
   return { id: v.id, label, name, len: v.len, members: !!v.members, full: v.title };
 }
 
@@ -88,11 +117,11 @@ async function build() {
     const items = vids.map(v => shape(v, c));
     const lenMap = Object.fromEntries((SNAPSHOT[c.id] || []).map(v => [v.id, v.len]));
     items.forEach(i => { if (!i.len && lenMap[i.id]) i.len = lenMap[i.id]; });
-    const cover = (items.find(i => i.label === c.coverPick) || items.find(i => /^\d+강$/.test(i.label)) || items[0] || {}).id || '';
+    const cover = (items.find(i => i.label === c.coverPick) || items.find(i => c.coverPick && i.full.includes(c.coverPick)) || items.find(i => /^\d+강$/.test(i.label)) || items[0] || {}).id || '';
     list.push({
       id: c.id, title: c.title, coach: c.coach, field: c.field, with: c.with, photo: c.photo,
       summary: c.summary, status: c.status, playlist: `https://www.youtube.com/playlist?list=${c.playlist}`,
-      cover, lessons: items.filter(i => /^\d+강$/.test(i.label)).length, members: items.some(i => i.members), items, live
+      cover, lessons: items.filter(i => i.label !== '미리보기').length, members: items.some(i => i.members), items, live
     });
   }
   return { ok: true, at: new Date().toISOString(), courses: list };
