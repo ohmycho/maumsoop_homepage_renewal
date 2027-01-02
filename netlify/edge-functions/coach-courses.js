@@ -33,7 +33,7 @@ const COURSES = [
   {
     id: 'money-mind',
     playlist: 'PLI2fF6HAZM2Y',
-    title: '돈의 상처와 부모와의 관계',
+    title: '머니마인드(Money Mind) 코칭',
     coach: '김경은 코치',
     field: '머니마인드 코칭',
     photo: '/coach-11.jpg',
