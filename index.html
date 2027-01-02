@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲심리코칭 공식 홈페이지 (maumsoop.com)
-  버전: v2.18.10 (2027-01-01) — 김경은 코치 분야: 마인드 가드너 → 머니마인드 코칭, 누르면 코치 홈페이지(money-mind-kimkyungeun.netlify.app). 구조화 데이터·자주 묻는 질문(마인드 가드너 명단에서 뺌)·llms.txt. 분야에 이미 링크가 있으면 강의 창 링크로 바꾸지 않음
+  버전: v2.18.11 (2027-01-02) — 전문코치 강의에 '돈의 상처와 부모와의 관계'(김경은 코치, 머니마인드 코칭, 재생목록 PLI2fF6HAZM2Y) 추가. 1강은 계속 전체 공개라 강의별 안내 줄(note) 사용. 코치 카드에 홈페이지 링크가 있으면 아래에 '강의 보기'를 따로 붙임. 구조화 데이터 Course·llms.txt — edge coach-courses v1.4
+  v2.18.10 (2027-01-01) — 김경은 코치 분야: 마인드 가드너 → 머니마인드 코칭, 누르면 코치 홈페이지(money-mind-kimkyungeun.netlify.app). 구조화 데이터·자주 묻는 질문(마인드 가드너 명단에서 뺌)·llms.txt. 분야에 이미 링크가 있으면 강의 창 링크로 바꾸지 않음
   v2.18.9 (2026-12-27) — 전문코치 강의 제목에서 '먼저' 뺌 → '전문코치 강의를 만나 보세요'
   v2.18.8 (2026-12-26) — 섹션 이름 '마음숲 전문코치 강의' + NEW 배지, 제목 '전문코치 강의를 먼저 만나 보세요'(한 줄), 진한 초록 띠 배경으로 다른 섹션과 구분(위 구분선 숨김). 라이브러리 v1.7.6과 같은 모양
   v2.18.7 (2026-12-26) — 마음숲 코치 강의에 '마음숲 북코칭'(김유정 코치, 재생목록 PLRYiaF256mo8, 대표 이미지 '아이의 입시 앞에서' 썸네일) 추가 — edge coach-courses v1.3. 코치 카드 '북코칭'이 강의 창 링크로(자동). 구조화 데이터 Course·llms.txt
@@ -83,7 +84,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v2.18.10">
+  <meta name="version" content="v2.18.11">
   <title>마음숲심리코칭 | 분당심리상담·분당상담센터 · 개인·부부·청소년 상담 · 김지연 박사</title>
   <meta name="keywords" content="분당심리상담, 분당 심리상담, 분당상담센터, 분당 상담센터, 분당 개인심리상담, 분당 개인상담, 우울증, 우울증 상담, 분당부부상담, 분당 부부상담, 분당청소년상담, 분당 청소년상담, 분당 심리코칭, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 성남 심리상담, 등교거부 상담, 김지연 박사">
   <link rel="canonical" href="https://maumsoop.com/">
@@ -814,6 +815,32 @@
      "url": "https://www.youtube.com/playlist?list=PLRYiaF256mo8"
     }
    }
+  },
+  {
+   "@type": "Course",
+   "@id": "https://maumsoop.com/#course-money-mind",
+   "name": "돈의 상처와 부모와의 관계",
+   "description": "김경은 코치(머니마인드 코칭)가 돈 앞에서 올라오는 불안과 죄책감의 뿌리를 어린 시절 부모와의 관계에서 함께 찾아보는 강의.",
+   "inLanguage": "ko",
+   "provider": {
+    "@id": "https://maumsoop.com/#org"
+   },
+   "instructor": [
+    {
+     "@type": "Person",
+     "name": "김경은",
+     "jobTitle": "코치 · 머니마인드 코칭"
+    }
+   ],
+   "url": "https://maumsoop.com/#cc-money-mind",
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "location": {
+     "@type": "VirtualLocation",
+     "url": "https://www.youtube.com/playlist?list=PLI2fF6HAZM2Y"
+    }
+   }
   }
  ]
 }
@@ -1531,7 +1558,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <p class="ft-corp">마음온</p>
       <p class="ft-biz">대표자 김지연 · 사업자등록번호 391-08-02477<br>사업자등록 주소 서울 서초구 사임당로8길 13, 4층 402-A1213호 (상담 장소는 분당 정자동 센터)<br>이메일 maumbichin@naver.com</p>
       <p class="ft-kw">분당 마음숲심리코칭 · 분당 심리상담 · 분당 심리코칭<br>031-205-5015</p>
-      <p class="ft-ver">v2.18.10 · 2027.01.01</p>
+      <p class="ft-ver">v2.18.11 · 2027.01.02</p>
       <p class="ft-note">이용 통계를 위해 구글 애널리틱스를 사용해요 (개인을 알아볼 수 있는 정보는 모으지 않아요)</p>
     </div>
   </footer>
@@ -1986,6 +2013,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
         const card = [...document.querySelectorAll(".coach-card")].find(x => (x.querySelector("strong") || {}).textContent === c.coach);
         const fld = card && card.querySelector("strong + span");
         if (fld && !fld.querySelector("a")) fld.innerHTML = `<a class="coach-link cc-link" href="#coachCourses" data-ccid="${esc(c.id)}" aria-label="${esc(c.coach + " " + (c.field || c.title) + " 강의 보기")}" style="display:inline-block;padding:2px 0">${fld.innerHTML}</a>`;
+        else if (fld && !fld.querySelector(".cc-link") && fld.querySelector("a[target]")) fld.insertAdjacentHTML("beforeend", `<br><a class="coach-link cc-link" href="#coachCourses" data-ccid="${esc(c.id)}" aria-label="${esc(c.coach + " 강의 보기")}" style="display:inline-block;padding:2px 0">강의 보기</a>`);
       });
     }
     function openCC(c) {
@@ -2004,7 +2032,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
         <div class="cc-shead">${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.coach)} 사진">` : ""}<div><b>${esc(c.coach)}${c.field ? ` · ${esc(c.field)}` : ""}</b>${c.with ? `<span>함께: ${esc(c.with)}</span>` : ""}</div></div>
         <h3 id="ccSheetTitle">${esc(c.title)}</h3>
         ${c.summary ? `<p class="sum">${esc(c.summary)}</p>` : ""}
-        <p class="cc-note">${plus ? `강의 ${c.lessons}개 · 마음숲플러스 전용` : c.members ? "🔒 표시 강의는 멤버십 회원이 유튜브에서 볼 수 있어요 (미리보기는 누구나)" : "1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)"}</p>
+        <p class="cc-note">${c.note && !plus ? esc(c.note) : plus ? `강의 ${c.lessons}개 · 마음숲플러스 전용` : c.members ? "🔒 표시 강의는 멤버십 회원이 유튜브에서 볼 수 있어요 (미리보기는 누구나)" : "1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)"}</p>
         <ul class="cc-eps">${c.items.map(ep).join("")}</ul>
         <div class="cc-acts">
           ${lockOf(firstI) ? `<a class="btn primary sm press" href="${JOIN_URL}" target="_blank" rel="noopener">${plus ? "마음숲플러스" : "멤버십"} 가입하기</a>` : `<button class="btn primary sm press" data-play="${first}" data-title="${esc(c.title)}">${icon("play", "sm")}1강부터 보기</button>`}

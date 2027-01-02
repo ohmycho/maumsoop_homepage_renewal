@@ -1,4 +1,5 @@
-// 마음숲 코치 강의 목록 · v1.3 (2026-12-26) — 북코칭(김유정 코치) 추가. 'N강'이 없는 제목도 읽음(맛보기 쇼츠=미리보기, 나머지=강의), 해시태그·코치 이름 칸은 소제목에서 뺌, 강의 수 = 미리보기 아닌 영상 수, coverPick은 제목 글자로도 찾음
+// 마음숲 코치 강의 목록 · v1.4 (2027-01-02) — 머니마인드 코칭(김경은 코치) 추가. 제목 칸이 'N강 강의안내'여도 N강으로 읽음, #shorts는 미리보기, sort:'num'이면 강의 번호 순서 + 쇼츠는 뒤로, note = 강의별 안내 줄
+// v1.3 (2026-12-26) — 북코칭(김유정 코치) 추가. 'N강'이 없는 제목도 읽음(맛보기 쇼츠=미리보기, 나머지=강의), 해시태그·코치 이름 칸은 소제목에서 뺌, 강의 수 = 미리보기 아닌 영상 수, coverPick은 제목 글자로도 찾음
 // v1.2 (2026-12-20) — 영상마다 회원 전용(멤버십) 여부(members)·길이를 재생목록에서 읽음. 회원 전용이면 화면에서 🔒 + 유튜브로 이동
 // v1.1 강의 안내(미리보기) 영상 표시를 '소개' → '미리보기'
 // 유튜브 재생목록 페이지를 읽어 영상(일부공개 포함) 목록을 돌려줌 → 홈페이지·라이브러리가 함께 씀
@@ -28,6 +29,19 @@ const COURSES = [
     summary: '마음을 움직인 책 한 권을 함께 읽으며, 흔들리는 엄마의 마음을 스스로 일으켜 세우는 힘을 기르는 강의예요.',
     status: 'preview',
     coverPick: '입시'            // '아이의 입시 앞에서…' 썸네일 (대표님 선택 12-26)
+  },
+  {
+    id: 'money-mind',
+    playlist: 'PLI2fF6HAZM2Y',
+    title: '돈의 상처와 부모와의 관계',
+    coach: '김경은 코치',
+    field: '머니마인드 코칭',
+    photo: '/coach-11.jpg',
+    summary: '돈 앞에서 올라오는 불안과 죄책감의 뿌리를 어린 시절 부모와의 관계에서 찾아보고, 마음을 알아차리며 다시 나아가는 강의예요.',
+    status: 'preview',
+    note: '1강은 누구나 볼 수 있고, 2강부터는 멤버십 회원이 유튜브에서 볼 수 있어요',
+    sort: 'num',                 // 재생목록이 최신순이라 1강·2강… 순서로 다시 세움
+    coverPick: '1강'
   }
 ];
 
@@ -43,6 +57,11 @@ const SNAPSHOT = {
     { id: 'SlXllhzvAoA', title: '[마음숲멤버십] 맛보기 | 불안과 친구가 되는 법 | 김유정 코치 #Shorts #분리불안훈련 #멘탈트레이닝', len: '0:54' },
     { id: 'mvHT6iDtU0E', title: '[마음숲멤버십] 스스로 알을 깨는 데도 온기가 필요하다 | 코치 소개 | 김유정 코치', len: '8:34', members: true },
     { id: 'wFPjQSzFBhw', title: '[마음숲멤버십] 아이의 입시 앞에서 나는 다시 고3이 되었다 | 김유정 코치 #마음숲북코칭 #SelfHelp #셀프헬프 #가브리엘번스타인', len: '10:00', members: true }
+  ],
+  'money-mind': [
+    { id: 'ZB5meX8nnZ0', title: '[마음숲멤버십] 돈의 상처는 부모와의 관계에서 시작됩니다 | 1강 강의안내 | 김경은 코치', len: '9:44' },
+    { id: '69uJYTQU-b8', title: '[마음숲심리코칭] 월급이 올라도 마음은 왜 불안할까요? | 1월 2일 1강 공개 예정 | 김경은 코치 #shorts', len: '0:51' },
+    { id: 'sgXtG197Nf0', title: '[마음숲멤버십] 맛보기 | 나는 돈을 언제, 누구에게서 배웠을까요? | 1월 3일 2강 공개 예정 | 김경은 코치 #shorts', len: '0:48' }
   ]
 };
 
@@ -92,6 +111,7 @@ function shape(v, course) {
   let head = parts[0] || '', name = parts[1] || '';
   let num = (head.match(/(\d+)\s*강/) || [])[1];
   if (!num) { const k = parts.findIndex(x => /^\d+\s*강$/.test(x)); if (k >= 0) { num = parts[k].match(/\d+/)[0]; head = parts[k]; name = parts[k + 1] || parts[0]; } }
+  if (!num && !/#shorts/i.test(v.title)) { const k = parts.findIndex(x => /^\d+\s*강\s+\S/.test(x)); if (k >= 0) { const m = parts[k].match(/^(\d+)\s*강\s+(.+)$/); num = m[1]; head = parts[k]; name = m[2].replace(/^강의안내$/, '강의 안내'); } }
   let label;
   if (num) {
     label = `${num}강`;
@@ -101,7 +121,7 @@ function shape(v, course) {
     const tag = /^(맛보기|미리보기|강의 안내|안내|코치 소개|소개)$/;
     const who = [course.coach, course.with, course.coach && course.coach.replace(/\s*코치$/, '')].filter(Boolean);
     const rest = parts.filter(x => !tag.test(x) && x !== course.title && !who.some(w => x.includes(w)));
-    const pre = !v.members && /안내|소개|미리보기|맛보기/.test(t);
+    const pre = !v.members && /안내|소개|미리보기|맛보기|#shorts/i.test(t);
     label = pre ? '미리보기' : (/코치 소개/.test(t) ? '코치 소개' : '');
     name = rest[0] || (pre ? '강의 안내' : head);
   }
@@ -115,12 +135,13 @@ async function build() {
     try { vids = await readPlaylist(c.playlist); if (!vids.length) throw new Error('empty'); }
     catch (e) { vids = SNAPSHOT[c.id] || []; live = false; }
     const items = vids.map(v => shape(v, c));
+    if (c.sort === 'num') { const no = i => /^\d+강$/.test(i.label) ? parseInt(i.label) : 900; items.sort((a, b) => no(a) - no(b)); }
     const lenMap = Object.fromEntries((SNAPSHOT[c.id] || []).map(v => [v.id, v.len]));
     items.forEach(i => { if (!i.len && lenMap[i.id]) i.len = lenMap[i.id]; });
     const cover = (items.find(i => i.label === c.coverPick) || items.find(i => c.coverPick && i.full.includes(c.coverPick)) || items.find(i => /^\d+강$/.test(i.label)) || items[0] || {}).id || '';
     list.push({
       id: c.id, title: c.title, coach: c.coach, field: c.field, with: c.with, photo: c.photo,
-      summary: c.summary, status: c.status, playlist: `https://www.youtube.com/playlist?list=${c.playlist}`,
+      summary: c.summary, note: c.note, status: c.status, playlist: `https://www.youtube.com/playlist?list=${c.playlist}`,
       cover, lessons: items.filter(i => i.label !== '미리보기').length, members: items.some(i => i.members), items, live
     });
   }
